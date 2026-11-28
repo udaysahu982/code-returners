@@ -14,7 +14,7 @@ const PAYMENT_API = 'http://localhost:8080/api/payment';
  * Usage:
  *   const { startPayment, paying, error } = useRazorpayPayment({ courseId, courseTitle, onSuccess });
  */
-const useRazorpayPayment = ({ courseId, courseTitle, onSuccess }) => {
+const useRazorpayPayment = ({ courseId, userId, courseTitle, onSuccess }) => {
     const [paying, setPaying] = useState(false);
     const [error, setError] = useState('');
 
@@ -23,6 +23,7 @@ const useRazorpayPayment = ({ courseId, courseTitle, onSuccess }) => {
         try {
             await axios.post(`${PAYMENT_API}/verify-payment`, {
                 courseId: Number(courseId),
+                userId: Number(userId),
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
@@ -46,6 +47,7 @@ const useRazorpayPayment = ({ courseId, courseTitle, onSuccess }) => {
             // Step 1: backend creates the order and decides the amount (with GST)
             const { data: order } = await axios.post(`${PAYMENT_API}/createorder`, {
                 courseId: Number(courseId),
+                userId:Number(userId)
             });
 
             // Step 2: open the Razorpay popup
