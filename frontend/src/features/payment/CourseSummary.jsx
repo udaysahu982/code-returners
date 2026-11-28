@@ -21,9 +21,13 @@ const CourseSummary = () => {
     const [loadError, setLoadError] = useState('');
     const [paymentSuccess, setPaymentSuccess] = useState(false);
 
+    // const userId =  Number(localStorage.getItem('userId'));
+    const userId = 1;
+
     // Razorpay logic lives in the hook, so this page only reads: startPayment()
     const { startPayment, paying, error: paymentError } = useRazorpayPayment({
         courseId,
+        userId,
         courseTitle: course?.title,
         onSuccess: () => setPaymentSuccess(true),
     });

@@ -3,7 +3,7 @@ package com.example.codereturners.bean;
 public class CreateOrderRequest {
 
 	private Long courseId;
-    private Long studentId;
+    private Long userId;
 
     public Long getCourseId() {
         return courseId;
@@ -13,11 +13,11 @@ public class CreateOrderRequest {
         this.courseId = courseId;
     }
 
-    public Long getStudentId() {
-        return studentId;
+    public Long getUserId() {
+        return userId;
     }
 
-    public void setStudentId(Long studentId) {
-        this.studentId = studentId;
+    public void setUserd(Long userId) {
+        this.userId = userId;
     }
 }
