@@ -76,18 +76,6 @@ public class CourseOperations {
 	}
 	
 	
-	@GetMapping("/openEditCourse")
-	public String openEditCourse(@RequestParam("id") Long id, Model model) {
-		
-		System.out.println("Edit course is been called and data is ");
-		
-		model.addAttribute("course", serv.findCourseById(id));
-		
-		System.out.println(serv.findCourseById(id));
-		
-		return "editCourse";
-		
-	}
 	
 	@PostMapping("/editCourse/{id}")
 	public String editCourse(@ModelAttribute Course course, @PathVariable Long id) {
