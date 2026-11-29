@@ -20,7 +20,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.codereturners.bean.Course;
+import com.example.codereturners.bean.EnrolledCourses;
 import com.example.codereturners.service.CourseService;
+import com.example.codereturners.service.EnrolledCoursesService;
 
 @RestController
 @RequestMapping("/api/courses")
@@ -29,6 +31,8 @@ public class ViewCourses {
 	
 	@Autowired
 	CourseService courseService;
+	@Autowired
+	EnrolledCoursesService enrolledService;
 	
 	@GetMapping("/viewAllCourses")
 	public ResponseEntity<List<Course>> viewAllCourses(){
@@ -50,7 +54,7 @@ public class ViewCourses {
 	}
 	
 	
-	@PostMapping("/createdCourses")
+	@PostMapping("/viewcreatedCourses")
 	public ResponseEntity<?> viewCreatedCourse(@RequestBody Map<String, Long> req){
 		
 		Long facultyId = req.get("facultyId");
@@ -65,6 +69,21 @@ public class ViewCourses {
 			return ResponseEntity.status(HttpStatus.CONFLICT).body("Course not available... unable to find courses");
 		}
 		return ResponseEntity.ok(allCreatedCourses);
+		
+	}
+	
+	@GetMapping("/viewEnrolledCourses")
+	public ResponseEntity<?> viewEnrolledCourses(@RequestBody Map<String, Long> req){
+		
+		Long userId = req.get("userId");
+		
+		if(userId == null || userId == 0) {
+			return ResponseEntity.badRequest().body("Invalid user ID");
+		}
+		
+		List<Course> allEnrolledCourses = (List)enrolledService.findEnrolledByUserId(userId);
+		
+		return ResponseEntity.ok(allEnrolledCourses);
 		
 	}
 	

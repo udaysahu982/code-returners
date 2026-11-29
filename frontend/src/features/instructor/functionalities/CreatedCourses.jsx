@@ -5,7 +5,7 @@ import CreateCourse from './CreateCourse';
 import CourseCard from '../../courses/CourseCard';
 
 
-const API = "http://localhost:8080/api/courses/createdCourses";
+const API = "http://localhost:8080/api/courses/viewcreatedCourses";
 
 const CreatedCourses = () => {
 
