@@ -6,10 +6,12 @@ import useBasePath from '../../hooks/useBasePath';
 import CoursePaymentPopup from './CoursePaymentPopup';
 
 const COURSEAPI = "http://localhost:8080/api/courses/viewCourse";
+const ENROLLEDAPI = "http://localhost:8080/api/courses/checkEnrolledCourse";
 
 const ViewCourse = () => {
 
   const { courseId } = useParams();
+  const userId = 1;
   const navigate = useNavigate();
   const base = useBasePath();
 
@@ -27,9 +29,16 @@ const ViewCourse = () => {
         setError('');
 
         // Passing courseId as a path variable
-        const response = await axios.get(`${COURSEAPI}/${courseId}`);
+        const [courseResp, isEnrolledResp ] = await Promise.all([
+           axios.get(`${COURSEAPI}/${courseId}`),
+           axios.get(ENROLLEDAPI, 
+                {userId : userId},
+                {courseId : courseId}, 
+                { headers: {"Content-Type": "application/json"}
+            })
+        ])
 
-        setCourse(response.data);
+        setCourse(courseResp.data);
 
       } catch (err) {
         setError(

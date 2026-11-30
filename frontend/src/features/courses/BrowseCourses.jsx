@@ -7,13 +7,13 @@ import { useNavigate } from 'react-router-dom';
 import useBasePath from '../../hooks/useBasePath';
 
 const API = "http://localhost:8080/api/courses/viewAllCourses";
-const COURSEAPI = "http://localhost:8080/api/courses/viewEnrolledCourses"
+// const COURSEAPI = "http://localhost:8080/api/courses/viewEnrolledCourses"
 
 
 const BrowseCourses = () => {
 
   const [data, setData] = useState([]);
-  const [enrolledCourses, setEnrolledCourses] = useState([]);
+  // const [enrolledCourses, setEnrolledCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState();
 
@@ -31,15 +31,10 @@ const BrowseCourses = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const [courseResp, enrolledResp] = await Promise.all([
-          axios.get(API),
-          axios.get(COURSEAPI, 
-                {userId: userId}, 
-                { headers: {"Content-Type": "application/json"}
-            })
-        ]);
-        setData(courseResp);
-        setEnrolledCourses(enrolledResp);
+       
+        const courseResp = await axios.get(API);
+        setData(courseResp.data);
+        // setEnrolledCourses(enrolledResp);
 
         setData(response.data);
       } catch (err) {
