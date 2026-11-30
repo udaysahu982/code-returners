@@ -81,12 +81,23 @@ public class ViewCourses {
 			return ResponseEntity.badRequest().body("Invalid user ID");
 		}
 		
-		List<Course> allEnrolledCourses = (List)enrolledService.findEnrolledByUserId(userId);
+		List<EnrolledCourses> allEnrolledCourses = (List<EnrolledCourses>)enrolledService.findEnrolledByUserId(userId);
 		
 		return ResponseEntity.ok(allEnrolledCourses);
 		
 	}
 	
+	@GetMapping("/checkEnrolledCourse")
+	public ResponseEntity<?> checkEnrolledCourse(@RequestBody Map<String, Long> req) {
+		
+		Long userId = req.get("userId");
+		Long courseId = req.get("courseId");
+		
+		Boolean isEnrolled = enrolledService.existsByUserIdAndCourseId(userId, courseId);
+		
+		return ResponseEntity.ok(isEnrolled);
+			
+	}
 	
 	
 	
