@@ -21,6 +21,7 @@ import TestFunctionality from '../Test/TestFunctionality';
 import CreateCourse from '../features/instructor/functionalities/CreateCourse';
 import CreatedCourses from '../features/instructor/functionalities/CreatedCourses';
 import ViewCourse from '../features/courses/ViewCourse';
+import OpenCourse from '../features/courses/OpenCourse';
 import CourseSummary from '../features/payment/CourseSummary';
 
 
@@ -35,6 +36,7 @@ const SharedRoutes =  (
                 <Route path="certificates" element={<Certificates />} />
                 <Route path="profile" element={<Profile />} />
                 <Route path='viewCourse/:courseId' element={<ViewCourse/>}/>
+                <Route path='openCourse/:courseId' element={<OpenCourse/>}/>
                 <Route path='checkout/:courseId' element={<CourseSummary/>}/>
     </>
   )
