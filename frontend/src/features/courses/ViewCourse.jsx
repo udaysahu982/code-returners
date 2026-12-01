@@ -15,10 +15,15 @@ const ViewCourse = () => {
   const navigate = useNavigate();
   const base = useBasePath();
 
+  const [isEnrolled, setIsEnrolled] = useState(false)
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showPaymentPopup, setShowPaymentPopup] = useState(false);
+
+  const viewEnrolledCourse = (e) =>{
+    
+  }
 
   useEffect(() => {
 
@@ -39,6 +44,7 @@ const ViewCourse = () => {
         ])
 
         setCourse(courseResp.data);
+        setIsEnrolled(isEnrolledResp.data)
 
       } catch (err) {
         setError(
@@ -215,12 +221,24 @@ const ViewCourse = () => {
 
                 {/* popup button for buying   */}
 
+                {isEnrolled?
+                // for payent popup of the course
                 <button
                   onClick={() => setShowPaymentPopup(true)}
                   className="mt-7 w-full rounded-xl bg-blue-600 px-5 py-3.5 font-semibold text-white transition hover:bg-blue-700"
                 >
                   Buy Now
-                </button>
+                </button>  
+                : 
+                // view Course 
+                <button
+                  onClick={() => viewEnrolledCourse(courseId)}
+                  className="mt-7 w-full rounded-xl bg-blue-600 px-5 py-3.5 font-semibold text-white transition hover:bg-blue-700"
+                >
+                  view course
+                </button>  }
+
+                
 
                 {showPaymentPopup && (
                     <CoursePaymentPopup
