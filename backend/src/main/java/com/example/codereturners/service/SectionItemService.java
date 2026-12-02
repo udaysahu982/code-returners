@@ -48,4 +48,8 @@ public class SectionItemService {
 	public void deleteAllSectionItemByCourseId(Long courseId) {
 		repo.deleteAllByCourseId(courseId);
 	}
+	
+	public List<SectionItem> findAllByCourseId(Long courseId){
+	return repo.findAllByCourseId(courseId);	
+	}
 }
