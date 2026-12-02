@@ -41,7 +41,7 @@ const useRazorpayPayment = ({ courseId, userId, courseTitle, onSuccess }) => {
             setError('');
 
             if (!window.Razorpay) {
-                throw new Error('Razorpay script is not loaded. Add it to index.html.');
+                throw new Error('something went wrong razorpay facing some issue.');
             }
 
             // Step 1: backend creates the order and decides the amount (with GST)

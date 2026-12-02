@@ -196,8 +196,8 @@ public class PaymentService {
         paymentRepository.save(payment);
 
         // Enroll the student (only once)
-        if (!enrolledCoursesRepository.existsByUserIdOrCourseId(payment.getUserId(), payment.getCourseId())) {
-
+        if (!enrolledCoursesRepository.existsByUserIdAndCourseId(payment.getUserId(), payment.getCourseId())) {
+        	System.out.println("The course is saving ");
             EnrolledCourses enrollment = new EnrolledCourses();
             enrollment.setUserId(payment.getUserId());
             enrollment.setCourseId(payment.getCourseId());

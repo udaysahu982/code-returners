@@ -21,8 +21,15 @@ const ViewCourse = () => {
   const [error, setError] = useState('');
   const [showPaymentPopup, setShowPaymentPopup] = useState(false);
 
-  const viewEnrolledCourse = (e) =>{
-    
+  const viewEnrolledCourse = () =>{
+    navigate(`${base}/openCourse/${courseId}`)
+  }
+
+  
+
+  const payLoad = {
+    userId : userId,
+    courseId : Number(courseId)
   }
 
   useEffect(() => {
@@ -36,11 +43,11 @@ const ViewCourse = () => {
         // Passing courseId as a path variable
         const [courseResp, isEnrolledResp ] = await Promise.all([
            axios.get(`${COURSEAPI}/${courseId}`),
-           axios.get(ENROLLEDAPI, 
-                {userId : userId},
-                {courseId : courseId}, 
-                { headers: {"Content-Type": "application/json"}
-            })
+           axios.post(ENROLLEDAPI, payLoad,{
+            headers: {
+              "Content-Type" : "application/json"
+            }
+           })
         ])
 
         setCourse(courseResp.data);
@@ -221,22 +228,23 @@ const ViewCourse = () => {
 
                 {/* popup button for buying   */}
 
-                {isEnrolled?
-                // for payent popup of the course
+                {isEnrolled? 
+                // view Course 
+                <button
+                  onClick={() => viewEnrolledCourse()}
+                  className="mt-7 w-full rounded-xl bg-blue-600 px-5 py-3.5 font-semibold text-white transition hover:bg-blue-700"
+                >
+                  view course
+                </button> 
+              :
+              // for payent popup of the course
                 <button
                   onClick={() => setShowPaymentPopup(true)}
                   className="mt-7 w-full rounded-xl bg-blue-600 px-5 py-3.5 font-semibold text-white transition hover:bg-blue-700"
                 >
                   Buy Now
-                </button>  
-                : 
-                // view Course 
-                <button
-                  onClick={() => viewEnrolledCourse(courseId)}
-                  className="mt-7 w-full rounded-xl bg-blue-600 px-5 py-3.5 font-semibold text-white transition hover:bg-blue-700"
-                >
-                  view course
-                </button>  }
+                </button>    
+              }
 
                 
 

@@ -12,6 +12,8 @@ public interface SectionItemRepo extends JpaRepository<SectionItem, Long> {
 	
 	public List<SectionItem> findAllByCourseIdAndSectionId(Long courseId, Long sectionId);
 	
+	public List<SectionItem> findAllByCourseId(Long courseId);
+	
 	public void deleteAllBySectionId(Long sectionId);
 	
 	public void deleteAllByCourseId(Long courseId);

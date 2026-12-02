@@ -87,11 +87,11 @@ public class ViewCourses {
 		
 	}
 	
-	@GetMapping("/checkEnrolledCourse")
-	public ResponseEntity<?> checkEnrolledCourse(@RequestBody Map<String, Long> req) {
+	@PostMapping("/checkEnrolledCourse")
+	public ResponseEntity<?> checkEnrolledCourse(@RequestBody Map<String, Object> req) {
 		
-		Long userId = req.get("userId");
-		Long courseId = req.get("courseId");
+		Long userId = Long.valueOf(req.get("userId").toString());
+		Long courseId = Long.valueOf(req.get("courseId").toString());
 		
 		Boolean isEnrolled = enrolledService.existsByUserIdAndCourseId(userId, courseId);
 		
