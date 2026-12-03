@@ -72,7 +72,7 @@ public class ViewCourses {
 		
 	}
 	
-	@GetMapping("/viewEnrolledCourses")
+	@PostMapping("/viewEnrolledCourses")
 	public ResponseEntity<?> viewEnrolledCourses(@RequestBody Map<String, Long> req){
 		
 		Long userId = req.get("userId");
