@@ -36,7 +36,7 @@ const BrowseCourses = () => {
         setData(courseResp.data);
         // setEnrolledCourses(enrolledResp);
 
-        setData(response.data);
+        // setData(response.data);
       } catch (err) {
         setError(err.message || 'something went wrong');
       } finally {
@@ -48,7 +48,7 @@ const BrowseCourses = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 p-6 md:p-8">
+    <div className="h-[calc(100vh-80px)] overflow-y-auto  bg-slate-50 p-6 md:p-8">
 
       {/* Page Header */}
       <div className="mb-8">

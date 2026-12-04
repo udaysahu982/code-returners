@@ -1,5 +1,6 @@
 package com.example.codereturners.controller.course;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -83,7 +84,13 @@ public class ViewCourses {
 		
 		List<EnrolledCourses> allEnrolledCourses = (List<EnrolledCourses>)enrolledService.findEnrolledByUserId(userId);
 		
-		return ResponseEntity.ok(allEnrolledCourses);
+		List<Course> enrolledCourseData = new ArrayList<>();
+		
+		for(EnrolledCourses course : allEnrolledCourses) {
+			enrolledCourseData.add(courseService.findCourseById(course.getCourseId()));
+		}
+		
+		return ResponseEntity.ok(enrolledCourseData);
 		
 	}
 	

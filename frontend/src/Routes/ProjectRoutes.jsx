@@ -24,6 +24,7 @@ import ViewCourse from '../features/courses/ViewCourse';
 import OpenCourse from '../features/courses/OpenCourse';
 import CourseSummary from '../features/payment/CourseSummary';
 import CourseSection from '../features/courses/CourseSection';
+import ViewCreatedCourse from '../features/instructor/EditCourse/ViewCreatedCourse';
 
 
 const SharedRoutes =  (
@@ -69,6 +70,7 @@ const ProjectRoutes = () => {
                {SharedRoutes}
                 <Route path="createCourse" element={<CreateCourse/>} />
                 <Route path="createdCourses" element={<CreatedCourses/>}/>
+                <Route path='viewCreatedCourse/:courseId' element={<ViewCreatedCourse/>}/>
 
           </Route>
 
