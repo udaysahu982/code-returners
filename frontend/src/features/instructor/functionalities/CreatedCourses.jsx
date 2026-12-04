@@ -3,19 +3,30 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import CreateCourse from './CreateCourse';
 import CourseCard from '../../courses/CourseCard';
+import useBasePath from '../../../hooks/useBasePath';
+import { useNavigate } from 'react-router-dom';
 
 
 const API = "http://localhost:8080/api/courses/viewcreatedCourses";
 
 const CreatedCourses = () => {
 
-
     const [courses, setCourses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [showForm, setShowForm] = useState(false);
+    
+    const navigate = useNavigate();
+    const base = useBasePath();
 
     const facultyId = 1;
+
+    const openCreateCourse =()=>{
+        navigate(`${base}/createCourse`)
+    }
+    const openCourse =(courseId) =>{
+        navigate(`${base}/viewCreatedCourse/${courseId}`)
+    }
 
     // Fetch course data using Axios
     const fetchData = async () => {
@@ -67,7 +78,7 @@ const CreatedCourses = () => {
                 </div>
 
                 <button
-                    onClick={() => setShowForm(true)}
+                    onClick={() => openCreateCourse()}
                     className="rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-indigo-700"
                 >
                     + Create Course
@@ -124,7 +135,12 @@ const CreatedCourses = () => {
 
                     {courses.map((e) => (
 
-                        <CourseCard key={e.id} e={e}  />
+                        <CourseCard
+                         key={e.id}
+                         e={e}
+                         onClick={()=>openCourse(e.id)
+
+                           } />
 
                     ))}
 
