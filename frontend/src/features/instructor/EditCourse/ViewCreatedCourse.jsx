@@ -1,6 +1,9 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import AddChapterForm from './AddChapterForm';
+import ChapterAccordion from './ChapterAccordion';
+import CourseInfoCard from './CourseInfoCard';
 
 const API = 'http://localhost:8080/api';
 
@@ -11,13 +14,8 @@ const ViewCreatedCourse = () => {
   const [chapters, setChapters] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [showChapterForm, setShowChapterForm] = useState(false);
 
-  const [openId, setOpenId] = useState(null);          // currently opened chapter
-  const [itemsBySection, setItemsBySection] = useState({}); // cache: { sectionId: [items] }
-  const [itemsLoadingId, setItemsLoadingId] = useState(null);
-  const [itemsError, setItemsError] = useState('');
-
-  // 1) Course details + chapters
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -41,29 +39,14 @@ const ViewCreatedCourse = () => {
     fetchData();
   }, [courseId]);
 
-  // 2) Section items, fetched only when a chapter is opened
-  const toggleChapter = async (sectionId) => {
-    if (openId === sectionId) {
-      setOpenId(null);
-      return;
-    }
-
-    setOpenId(sectionId);
-    setItemsError('');
-
-    if (itemsBySection[sectionId]) return; // already loaded
-
+  // After saving, reload the list from the server so the new chapter has its real id and title
+  const handleChapterAdded = async () => {
+    setShowChapterForm(false);
     try {
-      setItemsLoadingId(sectionId);
-      const resp = await axios.post(`${API}/viewChapters/sectionItems`, {
-        courseId,
-        sectionId,
-      });
-      setItemsBySection((prev) => ({ ...prev, [sectionId]: resp.data }));
+      const resp = await axios.get(`${API}/viewChapters/${courseId}`);
+      setChapters(resp.data);
     } catch (err) {
-      setItemsError(err.response?.data?.message || 'Unable to load chapter content.');
-    } finally {
-      setItemsLoadingId(null);
+      console.error('Unable to refresh chapters', err);
     }
   };
 
@@ -86,20 +69,27 @@ const ViewCreatedCourse = () => {
   return (
     <div className="h-screen overflow-y-auto bg-slate-50 px-4 py-8 md:px-10">
       <div className="mx-auto max-w-4xl">
-        {/* Course details */}
-        <div className="rounded-2xl bg-white p-6 shadow-sm md:p-8">
-          <h1 className="text-3xl font-bold text-slate-900">{course.title}</h1>
-          <p className="mt-3 leading-7 text-slate-600">{course.description}</p>
+        <CourseInfoCard course={course} chapterCount={chapters.length} />
 
-          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-600">
-            <span>Level: <b className="text-slate-800">{course.level || 'All levels'}</b></span>
-            <span>Price: <b className="text-slate-800">₹{course.price}</b></span>
-            <span>Chapters: <b className="text-slate-800">{chapters.length}</b></span>
-          </div>
+        <div className="mb-3 mt-8 flex items-center justify-between">
+          <h2 className="text-xl font-bold text-slate-800">Chapters</h2>
+          {!showChapterForm && (
+            <button
+              onClick={() => setShowChapterForm(true)}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+            >
+              + Add Chapter
+            </button>
+          )}
         </div>
 
-        {/* Chapters accordion */}
-        <h2 className="mb-3 mt-8 text-xl font-bold text-slate-800">Chapters</h2>
+        {showChapterForm && (
+          <AddChapterForm
+            courseId={courseId}
+            onAdded={handleChapterAdded}
+            onCancel={() => setShowChapterForm(false)}
+          />
+        )}
 
         {chapters.length === 0 ? (
           <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">
@@ -107,69 +97,14 @@ const ViewCreatedCourse = () => {
           </p>
         ) : (
           <div className="space-y-3">
-            {chapters.map((chapter, index) => {
-              const isOpen = openId === chapter.id;
-              const items = itemsBySection[chapter.id];
-
-              return (
-                <div
-                  key={chapter.id}
-                  className="overflow-hidden rounded-xl border border-slate-200 bg-white"
-                >
-                  <button
-                    onClick={() => toggleChapter(chapter.id)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-50"
-                  >
-                    <span className="flex items-center gap-4">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 font-semibold text-blue-700">
-                        {index + 1}
-                      </span>
-                      <span className="font-semibold text-slate-800">{chapter.title}</span>
-                    </span>
-                    <span className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`}>
-                      ▾
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="space-y-3 border-t border-slate-100 bg-slate-50/60 p-5">
-                      {itemsLoadingId === chapter.id && (
-                        <p className="text-sm text-slate-500">Loading content...</p>
-                      )}
-
-                      {itemsError && <p className="text-sm text-red-600">{itemsError}</p>}
-
-                      {items && items.length === 0 && (
-                        <p className="text-sm text-slate-500">This chapter has no content yet.</p>
-                      )}
-
-                      {items &&
-                        items.map((item) => (
-                          <div key={item.id} className="rounded-lg border border-slate-200 bg-white p-4">
-                            <p className="font-medium text-slate-800">{item.title}</p>
-
-                            {item.description && (
-                              <p className="mt-1 text-sm text-slate-600">{item.description}</p>
-                            )}
-
-                            {item.vidLink && (
-                              <a
-                                href={item.vidLink}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="mt-2 inline-block text-sm font-medium text-blue-600 hover:text-blue-700"
-                              >
-                                ▶ Watch video
-                              </a>
-                            )}
-                          </div>
-                        ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+            {chapters.map((chapter, index) => (
+              <ChapterAccordion
+                key={chapter.id}
+                courseId={courseId}
+                chapter={chapter}
+                index={index}
+              />
+            ))}
           </div>
         )}
       </div>
