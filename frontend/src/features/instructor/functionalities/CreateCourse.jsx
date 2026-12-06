@@ -2,11 +2,13 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import useBasePath from "../../../hooks/useBasePath";
 
 const API = "http://localhost:8080/api/course/createcourse";
 
 const CreateCourse = () => {
     const navigate = useNavigate();
+    const base = useBasePath();
 
     const [course, setCourse] = useState({
         facultyId: 1,
@@ -143,6 +145,8 @@ const CreateCourse = () => {
             // Clear the file input after successful submission
             const fileInput = document.getElementById("courseImage");
             if (fileInput) fileInput.value = "";
+            
+           
 
         } catch (error) {
             console.error("Course creation failed:", error);
@@ -169,7 +173,7 @@ const CreateCourse = () => {
 
         } finally {
             setLoading(false);
-            navigate("/createdCourses")
+             navigate(`${base}/createdCourses`)
 
         }
     };
