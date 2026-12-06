@@ -39,15 +39,19 @@ const ViewCreatedCourse = () => {
     fetchData();
   }, [courseId]);
 
-  // After saving, reload the list from the server so the new chapter has its real id and title
-  const handleChapterAdded = async () => {
-    setShowChapterForm(false);
+  // Reload the chapter list from the server (after add / edit / delete)
+  const refreshChapters = async () => {
     try {
       const resp = await axios.get(`${API}/viewChapters/${courseId}`);
       setChapters(resp.data);
     } catch (err) {
       console.error('Unable to refresh chapters', err);
     }
+  };
+
+  const handleChapterAdded = async () => {
+    setShowChapterForm(false);
+    await refreshChapters();
   };
 
   if (loading) {
@@ -103,6 +107,7 @@ const ViewCreatedCourse = () => {
                 courseId={courseId}
                 chapter={chapter}
                 index={index}
+                onChanged={refreshChapters}
               />
             ))}
           </div>

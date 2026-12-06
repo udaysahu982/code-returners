@@ -1,4 +1,3 @@
-
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import CreateCourse from './CreateCourse';
@@ -8,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 
 const API = "http://localhost:8080/api/courses/viewcreatedCourses";
+const DELETE_API = "http://localhost:8080/api/delete";
 
 const CreatedCourses = () => {
 
@@ -15,6 +15,7 @@ const CreatedCourses = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [showForm, setShowForm] = useState(false);
+    const [deletingId, setDeletingId] = useState(null);
     
     const navigate = useNavigate();
     const base = useBasePath();
@@ -48,6 +49,23 @@ const CreatedCourses = () => {
         }
     };
 
+    // Delete a course, then remove it from the list
+    const deleteCourse = async (course) => {
+        if (!window.confirm(`Delete "${course.title}"? This will also delete its chapters and content.`)) return;
+
+        try {
+            setDeletingId(course.id);
+            await axios.delete(`${DELETE_API}/deleteCourse/${course.id}`);
+            setCourses((prev) => prev.filter((c) => c.id !== course.id));
+        }
+        catch (err) {
+            alert(err.response?.data?.message || "Unable to delete the course.");
+        }
+        finally {
+            setDeletingId(null);
+        }
+    };
+
     useEffect(() => {
         fetchData();
     }, []);
@@ -62,7 +80,7 @@ const CreatedCourses = () => {
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 p-6 md:p-8">
+        <div className="h-screen overflow-y-auto bg-slate-50 p-6 md:p-8">
 
             {/* Page Header */}
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -135,12 +153,23 @@ const CreatedCourses = () => {
 
                     {courses.map((e) => (
 
-                        <CourseCard
-                         key={e.id}
-                         e={e}
-                         onClick={()=>openCourse(e.id)
+                        // The button is added here, so the shared CourseCard stays unchanged
+                        <div key={e.id} className="relative">
 
-                           } />
+                            <CourseCard
+                                e={e}
+                                onClick={() => openCourse(e.id)}
+                            />
+
+                            <button
+                                onClick={() => deleteCourse(e)}
+                                disabled={deletingId === e.id}
+                                className="absolute right-3 top-3 z-10 rounded-lg bg-white/90 px-3 py-1.5 text-xs font-semibold text-red-600 shadow transition hover:bg-red-50 disabled:opacity-50"
+                            >
+                                {deletingId === e.id ? "Deleting..." : "🗑 Delete"}
+                            </button>
+
+                        </div>
 
                     ))}
 
