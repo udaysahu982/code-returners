@@ -32,7 +32,13 @@ public class Delete {
 	SectionItemService itemServ;
 	
 	@DeleteMapping("/deleteCourse/{id}")
-	public ResponseEntity<?> deleteCourse(){
+	public ResponseEntity<?> deleteCourse(@PathVariable Long id){
+		
+		itemServ.deleteAllSectionItemByCourseId(id);
+		sectionServ.deleteAllSectionByCourseId(id);
+		serv.deleteCourse(id);
+		
+		return ResponseEntity.ok().build();
 		
 	}
 
