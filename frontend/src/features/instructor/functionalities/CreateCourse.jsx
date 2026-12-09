@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import useBasePath from "../../../hooks/useBasePath";
 
 const API = "http://localhost:8080/api/course/createcourse";
+const CATEGORYAPI = "http://localhost:8080/api/category/viewAllCategories"
 
 const CreateCourse = () => {
     const navigate = useNavigate();
@@ -19,11 +20,31 @@ const CreateCourse = () => {
         price: ""
     });
 
+    const [categories, setCategories] = useState([])
     const [image, setImage] = useState(null);
     const [preview, setPreview] = useState("");
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
     const [messageType, setMessageType] = useState("");
+
+
+    // course categories
+
+    useEffect( ()=>{
+        const fetchData = async() =>{
+            try{
+                 const response = await axios.get(CATEGORYAPI);
+                     setCategories(response.data);
+            }
+            catch(e){
+                console.log("something went wrong")
+            }
+
+        }
+        fetchData();
+        
+        
+    },[])
 
     // Generate image preview
     useEffect(() => {
@@ -126,7 +147,7 @@ const CreateCourse = () => {
 
             const response = await axios.post(API, formData);
 
-            console.log("Backend response:", response.data);
+            // console.log("Backend response:", response.data);
 
             setMessageType("success");
             setMessage(response.data || "Course created successfully!");
@@ -235,10 +256,10 @@ const CreateCourse = () => {
                                 required
                             >
                                 <option value="">Select Category</option>
-                                <option value="1">Java</option>
-                                <option value="2">Frontend</option>
-                                <option value="3">Backend</option>
-                                <option value="4">Data Analytics</option>
+                                {categories.map((e)=>(
+                                    <option key={e.id} value={e.id}>{e.name}</option>
+                                ))}
+                               
                             </select>
                         </div>
 

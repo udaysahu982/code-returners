@@ -67,7 +67,7 @@ const categories = [
   { name: 'Computer Science', icon: '◈', courses: 'DSA, Algorithms', color: 'bg-orange-50 text-orange-700' },
 ];
 
-const COURSEAPI = "";
+const COURSEAPI = "http://localhost:8080/api/courses/viewAllCourses";
 const CATEGORIEAPI = "";
 
 const Home = () => {
