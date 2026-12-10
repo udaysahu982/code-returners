@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import useBasePath from "../../../hooks/useBasePath";
 
 const API = "http://localhost:8080/api/course/createcourse";
-const CATEGORYAPI ="http://localhost:8080/api/"
+const CATEGORYAPI ="http://localhost:8080/api/category/viewAllCategory"
 
 const CreateCourse = () => {
     const navigate = useNavigate();
@@ -25,6 +25,46 @@ const CreateCourse = () => {
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
     const [messageType, setMessageType] = useState("");
+    const [categories, setCategories] = useState([]);
+    
+
+    // fetching categories
+// Fetch categories from Spring Boot
+useEffect(() => {
+
+    const fetchCategories = async () => {
+        try {
+            setLoading(true);
+
+            console.log("Calling category API:", CATEGORYAPI);
+
+            const response = await axios.get(CATEGORYAPI);
+
+            console.log("Category API response:", response.data);
+
+            // Check whether backend returns an array
+            if (Array.isArray(response.data)) {
+                setCategories(response.data);
+            } else {
+                console.error("Expected an array, received:", response.data);
+                setCategories([]);
+            }
+
+        } catch (error) {
+            console.error("Category fetching failed:", error);
+
+            if (error.response) {
+                console.error("Status:", error.response.status);
+                console.error("Backend error:", error.response.data);
+            }
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    fetchCategories();
+
+}, []);
 
     // Generate image preview
     useEffect(() => {
@@ -229,18 +269,22 @@ const CreateCourse = () => {
                             </label>
 
                             <select
-                                name="category_id"
-                                value={course.category_id}
-                                onChange={handleChange}
-                                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                                required
-                            >
-                                <option value="">Select Category</option>
-                                <option value="1">Java</option>
-                                <option value="2">Frontend</option>
-                                <option value="3">Backend</option>
-                                <option value="4">Data Analytics</option>
-                            </select>
+    name="category_id"
+    value={course.category_id}
+    onChange={handleChange}
+    className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3"
+    required
+>
+    <option value="">
+        {loading ? "Loading categories..." : "Select Category"}
+    </option>
+
+    {categories.map((category) => (
+        <option key={category.id} value={category.id}>
+            {category.name}
+        </option>
+    ))}
+</select>
                         </div>
 
                         {/* Level */}

@@ -1,27 +1,30 @@
 package com.example.codereturners.controller.category;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.example.codereturners.bean.Category;
 import com.example.codereturners.service.CategoryService;
 
-@Controller
+
+@RestController
+@RequestMapping("/api/category")
+@CrossOrigin(origins = "http://localhost:5173")
 public class CategoryController {
 	
 	@Autowired
 	CategoryService serv;
 
-	@GetMapping("/openAddCategory")
-	public String openAddCategory() {
-		System.out.println("add category open");
-		return "addCategory";
-	}
+	
 	
 	@PostMapping("/addCategory")
 	public String addCategory(@ModelAttribute Category category) {
@@ -31,11 +34,12 @@ public class CategoryController {
 		return "redirect/viewAllCategory";
 	}
 	
+	
 	@GetMapping("/viewAllCategory")
-	public String viewCategories(Model model) {
+	public ResponseEntity<?> viewCategories(Model model) {
 		System.out.println("view All Categories");
-	        model.addAttribute("categories", serv.getAllCategories());
-	        return "viewAllCategories";
+	         
+	        return ResponseEntity.ok(serv.getAllCategories());
 	    }
 	
 	  // Open edit page
