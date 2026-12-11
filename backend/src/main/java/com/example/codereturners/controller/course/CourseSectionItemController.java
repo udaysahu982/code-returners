@@ -25,26 +25,6 @@ public class CourseSectionItemController {
 	@Autowired
 	SectionItemService serv;
 
-	@GetMapping("/openViewSectionItems")
-	public String openViewSectionItem(@RequestParam("courseId") Long courseId, @RequestParam("sectionId") Long sectionId, Model model) {
-		
-		System.out.println("section item controller is working ....");
-		model.addAttribute("items", serv.findItemsByCourseAndSectionId(courseId, sectionId));
-		model.addAttribute("courseId", courseId);
-		model.addAttribute("sectionId", sectionId);
-		
-		System.out.println("the items is fetched " + serv.findItemsByCourseAndSectionId(courseId, sectionId).toString());
-		return "viewSectionItems";
-	}
-	
-	@RequestMapping("/openAddSectionItem")
-	public String openAddSectionItem(@RequestParam("courseId") Long courseId, @RequestParam("sectionId") Long sectionId, Model model) {
-		
-		model.addAttribute("courseId", courseId);
-		model.addAttribute("sectionId", sectionId);
-		model.addAttribute("item", new SectionItem());
-		return "addSectionItem";
-	}
 	
 	@PostMapping("/addSectionItem")
 	public String addSectionItem(@ModelAttribute("item") SectionItem item, @RequestParam(value = "uploadedFile", required = false)
@@ -60,15 +40,7 @@ public class CourseSectionItemController {
 		return "redirect:/openViewSectionItems?courseId="+item.getCourseId()+"&sectionId="+item.getSectionId();
 	}
 	
-	@GetMapping("/openEditSectionItem")
-	public String openEditSectionItem(@RequestParam Long id, Model model) {
-		
-		System.out.println("Edit Section item opened");
-		
-		model.addAttribute("item", serv.findById(id));
-		System.out.println("item fetched" + serv.findById(id).toString());
-		return "editSectionItem";
-	}
+
 	
 	@PostMapping("/editSectionItem")
 	public String editSectionItem(@ModelAttribute SectionItem item, @RequestParam("id") Long id, @RequestParam(value = "uploadedFile", required = false)
@@ -106,13 +78,5 @@ public class CourseSectionItemController {
 	            .body(item.getFile());
 	}
 	
-	@GetMapping("/deleteSectionItem")
-	public String deleteSectionItem(@RequestParam("id") Long id) {
-		
-		SectionItem item=serv.findById(id);
-		serv.deleteSectionItem(id);
-		
-		return "redirect:/openViewSectionItems?courseId="+item.getCourseId()+"&sectionId="+item.getSectionId();
-	}
 	
 }

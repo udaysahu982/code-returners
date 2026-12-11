@@ -24,7 +24,7 @@ import com.example.codereturners.bean.Course;
 import com.example.codereturners.bean.CourseForm;
 import com.example.codereturners.service.CourseSectionService;
 import com.example.codereturners.service.CourseService;
-import com.example.codereturners.service.ImageService;
+import com.example.codereturners.service.MediaService;
 import com.example.codereturners.service.SectionItemService;
 
 @RestController
@@ -42,7 +42,7 @@ public class CourseOperations {
 	@Autowired
 	SectionItemService siServ;
 	@Autowired
-	ImageService imgServ;
+	MediaService imgServ;
 
     CourseOperations(Cloudinary cloudinary) {
         this.cloudinary = cloudinary;
