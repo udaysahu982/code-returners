@@ -1,6 +1,7 @@
 package com.example.codereturners.controller.course;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -38,7 +39,7 @@ public class AddChapter {
 		return ResponseEntity.ok("Chapter Added");
 	}
 	
-	@PostMapping("/addSectionItem")
+	@PostMapping(value="/addSectionItem", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	public ResponseEntity<?> addSection(@RequestBody SectionItem req){
 		
 		SectionItem item = new SectionItem();

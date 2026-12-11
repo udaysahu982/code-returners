@@ -1,0 +1,52 @@
+package com.example.codereturners.service;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
+
+@Service
+public class MediaService {
+	
+	@Autowired
+	public Cloudinary cloudinary;
+	
+	public String uploadImage(MultipartFile file) throws IOException {
+		Map<?, ?> uploadResult = cloudinary.uploader().upload(
+				file.getBytes(),
+				ObjectUtils.emptyMap()
+				);
+		String imageUrl = (String) uploadResult.get("secure_url");
+		return imageUrl;
+	}
+	
+	 public String uploadVideo(MultipartFile file) throws IOException {
+	        String contentType = file.getContentType();
+	        if (contentType == null || !contentType.startsWith("video/")) {
+	            throw new IllegalArgumentException("Only video files are allowed");
+	        }
+
+	        // Write to a temp file so the whole video isn't held in memory
+	        File temp = Files.createTempFile("video-", ".upload").toFile();
+	        try {
+	            file.transferTo(temp);
+	            Map<?, ?> result = cloudinary.uploader().uploadLarge(
+	                    temp,
+	                    ObjectUtils.asMap(
+	                            "resource_type", "video",
+	                            "folder", "codereturners/videos",
+	                            "chunk_size", 6_000_000));   // 6 MB chunks
+	            return (String) result.get("secure_url");
+	        } finally {
+	            temp.delete();
+	        }
+	    }
+
+}

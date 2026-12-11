@@ -1,5 +1,7 @@
 package com.example.codereturners.bean;
 
+import java.util.Arrays;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -31,6 +33,9 @@ public class SectionItem {
 
     @Column(name = "vid_link", length = 1000)
     private String vidLink;
+    
+    @Column(name = "yt_vid_link", length = 1000)
+    private String ytVidLink;
 
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
@@ -43,12 +48,13 @@ public class SectionItem {
     // Parameterized constructor
     public SectionItem(Long courseId, Long sectionId,
                        String title, byte[] file,
-                       String vidLink, String description) {
+                       String vidLink, String ytVidLink, String description) {
         this.courseId = courseId;
         this.sectionId = sectionId;
         this.title = title;
         this.file = file;
         this.vidLink = vidLink;
+        this.ytVidLink = ytVidLink;
         this.description = description;
     }
 
@@ -100,8 +106,17 @@ public class SectionItem {
     public void setVidLink(String vidLink) {
         this.vidLink = vidLink;
     }
+    
 
-    public String getDescription() {
+    public String getYtVidLink() {
+		return ytVidLink;
+	}
+
+	public void setYtVidLink(String ytVidLink) {
+		this.ytVidLink = ytVidLink;
+	}
+
+	public String getDescription() {
         return description;
     }
 
@@ -109,14 +124,13 @@ public class SectionItem {
         this.description = description;
     }
 
-    @Override
-    public String toString() {
-        return "SectionItem [id=" + id
-                + ", courseId=" + courseId
-                + ", sectionId=" + sectionId
-                + ", title=" + title
-                + ", file=" + (file != null ? file.length + " bytes" : "null")
-                + ", vidLink=" + vidLink
-                + ", description=" + description + "]";
-    }
+	@Override
+	public String toString() {
+		return "SectionItem [id=" + id + ", courseId=" + courseId + ", sectionId=" + sectionId + ", title=" + title
+				+ ", file=" + Arrays.toString(file) + ", vidLink=" + vidLink + ", ytVidLink=" + ytVidLink
+				+ ", description=" + description + "]";
+	}
+    
+    
+   
 }

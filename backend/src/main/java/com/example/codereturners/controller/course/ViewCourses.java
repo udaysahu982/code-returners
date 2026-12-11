@@ -87,8 +87,17 @@ public class ViewCourses {
 		List<Course> enrolledCourseData = new ArrayList<>();
 		
 		for(EnrolledCourses course : allEnrolledCourses) {
-			enrolledCourseData.add(courseService.findCourseById(course.getCourseId()));
+		try {
+
+				enrolledCourseData.add(courseService.findCourseById(course.getCourseId()));
+				
 		}
+		catch(RuntimeException ex) {
+			
+			System.out.println("Missing course ID: " + course.getCourseId() );
+		}
+	}
+		
 		
 		return ResponseEntity.ok(enrolledCourseData);
 		
