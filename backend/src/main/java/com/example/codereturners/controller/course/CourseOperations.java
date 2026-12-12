@@ -77,24 +77,6 @@ public class CourseOperations {
 	
 	
 	
-	@PostMapping("/editCourse/{id}")
-	public String editCourse(@ModelAttribute Course course, @PathVariable Long id) {
-		
-		System.out.println("the new data is before update " + course.toString());
-		
-		 serv.updateCourse(course, id);
-		 
-		 return "redirect:/openHome";
-	}
 	
-	@RequestMapping("/deleteCourse")
-	public String deleteCourse(Long id) {
-		
-		serv.deleteCourse(id);
-		csServ.deleteAllSectionByCourseId(id);
-		siServ.deleteAllSectionItemByCourseId(id);
-		
-		return "redirect:/viewAllCourses";
-	}
 
 }

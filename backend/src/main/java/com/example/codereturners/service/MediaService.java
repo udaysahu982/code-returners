@@ -48,5 +48,27 @@ public class MediaService {
 	            temp.delete();
 	        }
 	    }
+	 
+	  public String uploadPdf(MultipartFile file) throws IOException {
+	        String contentType = file.getContentType();
+	        if (contentType == null || !contentType.equalsIgnoreCase("application/pdf")) {
+	            throw new IllegalArgumentException("Only PDF files are allowed");
+	        }
+
+	        byte[] bytes = file.getBytes();
+	        // A real PDF always starts with "%PDF" (stops renamed files)
+	        if (bytes.length < 4 || bytes[0] != '%' || bytes[1] != 'P' || bytes[2] != 'D' || bytes[3] != 'F') {
+	            throw new IllegalArgumentException("This file is not a valid PDF");
+	        }
+
+	        // Cloudinary stores PDFs under resource_type "image".
+	        // The returned URL ends in .pdf and opens inline in the browser.
+	        Map<?, ?> result = cloudinary.uploader().upload(
+	                bytes,
+	                ObjectUtils.asMap(
+	                        "resource_type", "image",
+	                        "folder", "codereturners/pdfs"));
+	        return (String) result.get("secure_url");
+	    }
 
 }

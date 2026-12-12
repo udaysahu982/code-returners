@@ -26,39 +26,6 @@ public class CourseSectionItemController {
 	SectionItemService serv;
 
 	
-	@PostMapping("/addSectionItem")
-	public String addSectionItem(@ModelAttribute("item") SectionItem item, @RequestParam(value = "uploadedFile", required = false)
-    MultipartFile uploadedFile) throws IOException {
-		
-		 if (uploadedFile != null && !uploadedFile.isEmpty()) {
-		        item.setFile(uploadedFile.getBytes());
-		    }
-		
-		System.out.println("add Section item opened");
-		serv.addSectionItem(item);
-		System.out.println("item added successfully");
-		return "redirect:/openViewSectionItems?courseId="+item.getCourseId()+"&sectionId="+item.getSectionId();
-	}
-	
-
-	
-	@PostMapping("/editSectionItem")
-	public String editSectionItem(@ModelAttribute SectionItem item, @RequestParam("id") Long id, @RequestParam(value = "uploadedFile", required = false)
-    MultipartFile uploadedFile) throws IOException {
-		
-		System.out.println("the item is now updating ");
-		
-		 if (uploadedFile != null && !uploadedFile.isEmpty()) {
-		        item.setFile(uploadedFile.getBytes());
-		    }
-		
-		serv.updateSectionItem(item, id);
-		
-		System.out.println("item updated success");
-		return "redirect:/openViewSectionItems?courseId="+item.getCourseId()+"&sectionId="+item.getSectionId();
-	}
-	
-	
 	@GetMapping("/viewSectionItemFile")
 	public ResponseEntity<byte[]> viewSectionItemFile(@RequestParam Long id) {
 
