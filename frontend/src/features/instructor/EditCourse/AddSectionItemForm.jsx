@@ -1,11 +1,12 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 import VideoPlayer from '../../courses/CourseSection/VideoPlayer';
+import PdfViewer from '../../courses/CourseSection/PdfViewer';
 import useObjectUrl from './useObjectUrl';
 import { API_BASE, getYouTubeEmbedUrl } from './media';
 
 const MAX_VIDEO_MB = 500; // keep in sync with spring.servlet.multipart.max-file-size
-const MAX_PDF_MB = 20;
+const MAX_PDF_MB = 10; // Cloudinary free plan limit for non-video files
 
 const inputClass =
   'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500';
@@ -152,12 +153,17 @@ const AddSectionItemForm = ({ courseId, sectionId, onAdded, onCancel }) => {
           className={fileClass}
         />
         {pdf && (
-          <p className="mt-1 text-xs text-slate-500">
-            {pdf.name} ({mb(pdf.size)} MB){' '}
-            <a href={pdfPreview} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">
-              Preview PDF
-            </a>
-          </p>
+          <>
+            <p className="mt-1 text-xs text-slate-500">
+              {pdf.name} ({mb(pdf.size)} MB)
+            </p>
+            <PdfViewer
+              url={pdfPreview}
+              title={pdf.name}
+              label="Preview of the selected PDF"
+              height={400}
+            />
+          </>
         )}
       </div>
 

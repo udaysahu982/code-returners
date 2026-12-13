@@ -1,12 +1,13 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 import VideoPlayer from '../../courses/CourseSection/VideoPlayer';
+import PdfViewer from '../../courses/CourseSection/PdfViewer';
 import useObjectUrl from './useObjectUrl';
-import { getYouTubeEmbedUrl, pdfUrl } from './media';
+import { getYouTubeEmbedUrl } from './media';
 
 const API = 'http://localhost:8080/api/edit';
 const MAX_VIDEO_MB = 500; // keep in sync with spring.servlet.multipart.max-file-size
-const MAX_PDF_MB = 20;
+const MAX_PDF_MB = 10; // Cloudinary free plan limit for non-video files
 
 const inputClass =
   'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-500';
@@ -203,29 +204,26 @@ const EditSectionItemForm = ({ item, onUpdated, onCancel }) => {
       <div>
         <label className="text-sm font-medium text-slate-700">PDF material</label>
 
-        {item.hasFile && !pdf && !removePdf && (
-          <div className="mt-1 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
-            <span className="rounded bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700">PDF</span>
-            <span className="text-slate-700">Currently uploaded PDF</span>
-            <a
-              href={pdfUrl(item.id)}
-              target="_blank"
-              rel="noreferrer"
-              className="text-blue-600 hover:underline"
-            >
-              View
-            </a>
+        {/* Currently uploaded PDF */}
+        {item.pdfLink && !pdf && !removePdf && (
+          <>
+            <PdfViewer
+              url={item.pdfLink}
+              title={form.title}
+              label="Currently uploaded PDF"
+              height={400}
+            />
             <button
               type="button"
               onClick={() => setRemovePdf(true)}
-              className="text-red-600 hover:underline"
+              className="mt-2 text-sm text-red-600 hover:underline"
             >
-              Remove
+              Remove PDF
             </button>
-          </div>
+          </>
         )}
 
-        {item.hasFile && removePdf && (
+        {item.pdfLink && removePdf && (
           <p className="mt-1 text-sm text-slate-600">
             The PDF will be removed when you save.{' '}
             <button
@@ -238,15 +236,16 @@ const EditSectionItemForm = ({ item, onUpdated, onCancel }) => {
           </p>
         )}
 
-        {!item.hasFile && !pdf && <p className="mt-1 text-sm text-slate-500">No PDF uploaded yet.</p>}
+        {!item.pdfLink && !pdf && <p className="mt-1 text-sm text-slate-500">No PDF uploaded yet.</p>}
 
+        {/* Newly selected PDF, before saving */}
         {pdf && (
-          <p className="mt-1 text-sm text-slate-600">
-            New PDF (not saved yet): {pdf.name} ({mb(pdf.size)} MB){' '}
-            <a href={pdfPreview} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">
-              Preview
-            </a>
-          </p>
+          <PdfViewer
+            url={pdfPreview}
+            title={pdf.name}
+            label={`New PDF (not saved yet): ${pdf.name}, ${mb(pdf.size)} MB`}
+            height={400}
+          />
         )}
 
         <input
@@ -263,6 +262,11 @@ const EditSectionItemForm = ({ item, onUpdated, onCancel }) => {
           }
           className={fileClass}
         />
+        {item.pdfLink && !pdf && (
+          <p className="mt-1 text-xs text-slate-500">
+            Choose a file only if you want to replace the current PDF.
+          </p>
+        )}
       </div>
 
       {saving && (video || pdf) && (

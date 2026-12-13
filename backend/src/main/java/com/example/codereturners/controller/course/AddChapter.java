@@ -72,44 +72,44 @@ public class AddChapter {
         }
     }
     
-    @RestController
-    @RequestMapping("/api/chapter")
-    public class SectionItemViewController {
+//    @RestController
+//    @RequestMapping("/api/chapter")
+//    public class SectionItemViewController {
+//
+//        private final SectionItemService itemServ;
+//
+//        public SectionItemViewController(SectionItemService itemServ) {
+//            this.itemServ = itemServ;
+//        }
+//    }
 
-        private final SectionItemService itemServ;
-
-        public SectionItemViewController(SectionItemService itemServ) {
-            this.itemServ = itemServ;
-        }
-    }
-
-        @GetMapping("/sectionItem/{id}/pdf")
-        public ResponseEntity<?> getPdf(@PathVariable Long id,
-                                        @RequestParam(defaultValue = "false") boolean download) {
-            try {
-                SectionItem item = itemServ.getSectionItem(id);
-                byte[] data = item.getFile();
-                if (data == null || data.length == 0) {
-                    return ResponseEntity.status(404).body(Map.of("message", "No PDF for this section"));
-                }
-
-                String name = item.getTitle().replaceAll("[^\\w\\- ]", "").trim();
-                if (name.isEmpty()) name = "section-" + id;
-
-                ContentDisposition disposition = (download
-                        ? ContentDisposition.attachment()
-                        : ContentDisposition.inline())
-                        .filename(name + ".pdf", StandardCharsets.UTF_8)
-                        .build();
-
-                return ResponseEntity.ok()
-                        .contentType(MediaType.APPLICATION_PDF)
-                        .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
-                        .body(data);
-            } catch (NoSuchElementException e) {
-                return ResponseEntity.status(404).body(Map.of("message", e.getMessage()));
-            }
-        }
+//        @GetMapping("/sectionItem/{id}/pdf")
+//        public ResponseEntity<?> getPdf(@PathVariable Long id,
+//                                        @RequestParam(defaultValue = "false") boolean download) {
+//            try {
+//                SectionItem item = itemServ.getSectionItem(id);
+//                byte[] data = item.getFile();
+//                if (data == null || data.length == 0) {
+//                    return ResponseEntity.status(404).body(Map.of("message", "No PDF for this section"));
+//                }
+//
+//                String name = item.getTitle().replaceAll("[^\\w\\- ]", "").trim();
+//                if (name.isEmpty()) name = "section-" + id;
+//
+//                ContentDisposition disposition = (download
+//                        ? ContentDisposition.attachment()
+//                        : ContentDisposition.inline())
+//                        .filename(name + ".pdf", StandardCharsets.UTF_8)
+//                        .build();
+//
+//                return ResponseEntity.ok()
+//                        .contentType(MediaType.APPLICATION_PDF)
+//                        .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
+//                        .body(data);
+//            } catch (NoSuchElementException e) {
+//                return ResponseEntity.status(404).body(Map.of("message", e.getMessage()));
+//            }
+//        }
    
         }
 	

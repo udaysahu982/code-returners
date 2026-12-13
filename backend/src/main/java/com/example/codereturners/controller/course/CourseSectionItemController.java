@@ -26,24 +26,24 @@ public class CourseSectionItemController {
 	SectionItemService serv;
 
 	
-	@GetMapping("/viewSectionItemFile")
-	public ResponseEntity<byte[]> viewSectionItemFile(@RequestParam Long id) {
-
-		System.out.println("file view is opened");
-		
-	    SectionItem item = serv.findById(id); // Get item from service
-
-	    if (item == null || item.getFile() == null
-	            || item.getFile().length == 0) {
-	        return ResponseEntity.notFound().build();
-	    }
-
-	    return ResponseEntity.ok()
-	            .contentType(MediaType.APPLICATION_PDF)
-	            .header(HttpHeaders.CONTENT_DISPOSITION,
-	                    "inline; filename=\"section-item-" + id + ".pdf\"")
-	            .body(item.getFile());
-	}
-	
+//	@GetMapping("/viewSectionItemFile")
+//	public ResponseEntity<byte[]> viewSectionItemFile(@RequestParam Long id) {
+//
+//		System.out.println("file view is opened");
+//		
+//	    SectionItem item = serv.findById(id); // Get item from service
+//
+//	    if (item == null || item.getFile() == null
+//	            || item.getFile().length == 0) {
+//	        return ResponseEntity.notFound().build();
+//	    }
+//
+//	    return ResponseEntity.ok()
+//	            .contentType(MediaType.APPLICATION_PDF)
+//	            .header(HttpHeaders.CONTENT_DISPOSITION,
+//	                    "inline; filename=\"section-item-" + id + ".pdf\"")
+//	            .body(item.getFile());
+//	}
+//	
 	
 }

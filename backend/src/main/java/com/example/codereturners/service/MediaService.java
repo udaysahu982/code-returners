@@ -18,22 +18,22 @@ public class MediaService {
 	@Autowired
 	public Cloudinary cloudinary;
 	
-	public String uploadImage(MultipartFile file) throws IOException {
-		Map<?, ?> uploadResult = cloudinary.uploader().upload(
-				file.getBytes(),
-				ObjectUtils.emptyMap()
-				);
-		String imageUrl = (String) uploadResult.get("secure_url");
-		return imageUrl;
-	}
-	
-	 public String uploadVideo(MultipartFile file) throws IOException {
+	 public String uploadImage(MultipartFile file) throws IOException {
+	        Map<?, ?> result = cloudinary.uploader().upload(
+	                file.getBytes(),
+	                ObjectUtils.asMap(
+	                        "resource_type", "image",
+	                        "folder", "codereturners/images"));
+	        return (String) result.get("secure_url");
+	    }
+
+	    public String uploadVideo(MultipartFile file) throws IOException {
 	        String contentType = file.getContentType();
 	        if (contentType == null || !contentType.startsWith("video/")) {
 	            throw new IllegalArgumentException("Only video files are allowed");
 	        }
 
-	        // Write to a temp file so the whole video isn't held in memory
+	        // Temp file on disk, so the whole video is not held in memory
 	        File temp = Files.createTempFile("video-", ".upload").toFile();
 	        try {
 	            file.transferTo(temp);
@@ -42,14 +42,14 @@ public class MediaService {
 	                    ObjectUtils.asMap(
 	                            "resource_type", "video",
 	                            "folder", "codereturners/videos",
-	                            "chunk_size", 6_000_000));   // 6 MB chunks
+	                            "chunk_size", 6_000_000)); // 6 MB chunks
 	            return (String) result.get("secure_url");
 	        } finally {
 	            temp.delete();
 	        }
 	    }
-	 
-	  public String uploadPdf(MultipartFile file) throws IOException {
+
+	    public String uploadPdf(MultipartFile file) throws IOException {
 	        String contentType = file.getContentType();
 	        if (contentType == null || !contentType.equalsIgnoreCase("application/pdf")) {
 	            throw new IllegalArgumentException("Only PDF files are allowed");
