@@ -27,7 +27,7 @@ public class SectionItem {
     @Column(name = "title", nullable = false, length = 200)
     private String title;
 
-   
+    @Column(name = "pdf_link", length = 1000)
     private String pdfLink;
 
     @Column(name = "vid_link", length = 1000)

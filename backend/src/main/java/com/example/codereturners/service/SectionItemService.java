@@ -37,12 +37,12 @@ public class SectionItemService {
 	            item.setVidLink(mediaService.uploadVideo(form.getVideo()));
 	        }
 	        if (hasFile(form.getPdf())) {
-	            item.setFile(readPdf(form.getPdf()));
+	            item.setPdfLink(mediaService.uploadPdf(form.getPdf()));
 	        }
 	        return repo.save(item);
 	    }
 
-	    public SectionItem updateSectionItem(SectionItemForm form) throws IOException {
+	 public SectionItem updateSectionItem(SectionItemForm form) throws IOException {
 	        SectionItem item = getSectionItem(form.getId());
 
 	        item.setTitle(form.getTitle());
@@ -58,14 +58,16 @@ public class SectionItemService {
 
 	        // PDF: same rule
 	        if (hasFile(form.getPdf())) {
-	            item.setFile(readPdf(form.getPdf()));
+	            item.setPdfLink(mediaService.uploadPdf(form.getPdf()));
 	        } else if (form.isRemovePdf()) {
-	            item.setFile(null);
+	            item.setPdfLink(null);
 	        }
 
 	        return repo.save(item);
 	    }
 
+	 
+	 
 	    public SectionItem getSectionItem(Long id) {
 	        return repo.findById(id)
 	                .orElseThrow(() -> new NoSuchElementException("Section not found"));
@@ -74,15 +76,19 @@ public class SectionItemService {
 	    private boolean hasFile(MultipartFile f) {
 	        return f != null && !f.isEmpty();
 	    }
-
-	    private byte[] readPdf(MultipartFile pdf) throws IOException {
-	        String type = pdf.getContentType();
-	        if (type == null || !type.equalsIgnoreCase("application/pdf")) {
-	            throw new IllegalArgumentException("Only PDF files are allowed");
-	        }
-	        return pdf.getBytes();
+	    
+	    private String blankToNull(String s) {
+	        return (s == null || s.isBlank()) ? null : s.trim();
 	    }
-	
+
+//	    private byte[] readPdf(MultipartFile pdf) throws IOException {
+//	        String type = pdf.getContentType();
+//	        if (type == null || !type.equalsIgnoreCase("application/pdf")) {
+//	            throw new IllegalArgumentException("Only PDF files are allowed");
+//	        }
+//	        return pdf.getBytes();
+//	    }
+//	
 	
 	public SectionItem findById(Long id) {
 		return repo.findById(id).orElseThrow(()-> new RuntimeException("Item not found"));
@@ -112,7 +118,5 @@ public class SectionItemService {
 	return repo.findAllByCourseId(courseId);	
 	}
 	
-	private String blankToNull(String s) {
-        return (s == null || s.isBlank()) ? null : s.trim();
-    }
+	
 }

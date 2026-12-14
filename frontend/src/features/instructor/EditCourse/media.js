@@ -1,8 +1,9 @@
 export const API_BASE = 'http://localhost:8080/api/chapter';
 
-// Link to the PDF of a section item (opens in browser, or downloads)
-export const pdfUrl = (id, download = false) =>
-  `${API_BASE}/sectionItem/${id}/pdf${download ? '?download=true' : ''}`;
+// Cloudinary PDF link -> link that forces a download instead of opening in the browser.
+// Local preview links (blob:) and other URLs are returned unchanged.
+export const pdfDownloadUrl = (url) =>
+  url && url.includes('/upload/') ? url.replace('/upload/', '/upload/fl_attachment/') : url;
 
 // Turns any common YouTube link into an embeddable URL. Returns null if it is not valid.
 export const getYouTubeEmbedUrl = (link) => {
