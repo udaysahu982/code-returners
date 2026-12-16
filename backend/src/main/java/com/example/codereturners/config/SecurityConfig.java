@@ -43,9 +43,9 @@ public class SecurityConfig {
 	            .cors(Customizer.withDefaults())
 	            .csrf(csrf -> csrf.disable())   // fine for dev; see note below
 	            .authorizeHttpRequests(auth -> auth
-	                .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
+	                .requestMatchers("/api/login", "/api/studentsignup", "/api/instructorsignup").permitAll()
 	                .requestMatchers("/api/admin/**").hasRole("ADMIN")
-	                .requestMatchers("/api/instructor/**").hasAnyRole("INSTRUCTOR", "ADMIN")
+	                .requestMatchers("/api/instructor/**").hasRole("INSTRUCTOR")
 	                .requestMatchers("/api/student/**").hasRole("STUDENT")
 	                .anyRequest().authenticated()
 	            )
