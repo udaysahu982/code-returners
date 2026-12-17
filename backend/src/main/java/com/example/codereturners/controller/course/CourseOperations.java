@@ -28,7 +28,7 @@ import com.example.codereturners.service.MediaService;
 import com.example.codereturners.service.SectionItemService;
 
 @RestController
-@RequestMapping("/api/course")
+@RequestMapping("/api/instructor/course")
 @CrossOrigin(origins = "http://localhost:5173")
 public class CourseOperations {
 

@@ -22,7 +22,7 @@ import com.example.codereturners.service.CourseSectionService;
 import com.example.codereturners.service.SectionItemService;
 
 @RestController
-@RequestMapping("/api/edit")
+@RequestMapping("/api/instructor/edit")
 @CrossOrigin(origins = "http://localhost:5173")
 public class Edit {
 	
