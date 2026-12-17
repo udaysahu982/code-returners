@@ -1,7 +1,7 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 
-const API = 'http://localhost:8080/api/chapter';
+const API = 'http://localhost:8080/api/instructor/chapter';
 
 const AddChapterForm = ({ courseId, onAdded, onCancel }) => {
   const [title, setTitle] = useState('');

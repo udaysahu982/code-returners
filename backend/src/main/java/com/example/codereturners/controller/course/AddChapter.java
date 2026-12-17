@@ -27,7 +27,7 @@ import com.example.codereturners.service.CourseSectionService;
 import com.example.codereturners.service.SectionItemService;
 
 @RestController
-@RequestMapping("/api/chapter")
+@RequestMapping("/api/instructor/chapter")
 @CrossOrigin(origins = "http://localhost:5173")
 public class AddChapter {
 	
