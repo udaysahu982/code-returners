@@ -4,8 +4,8 @@ import AddSectionItemForm from './AddSectionItemForm';
 import EditChapterForm from './EditChapterForm';
 import SectionItemCard from './SectionItemCard';
 
-const API = 'http://localhost:8080/api/viewChapters';
-const DELETEAPI = 'http://localhost:8080/api/delete';
+const API = 'http://localhost:8080/api/instructor/viewChapters';
+const DELETEAPI = 'http://localhost:8080/api/instructor/delete';
 
 // One chapter: header (with Edit / Delete) + its items. It loads its own items when opened.
 const ChapterAccordion = ({ courseId, chapter, index, onChanged }) => {

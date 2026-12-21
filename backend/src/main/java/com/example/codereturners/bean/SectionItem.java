@@ -1,5 +1,7 @@
 package com.example.codereturners.bean;
 
+import java.util.Arrays;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,12 +27,14 @@ public class SectionItem {
     @Column(name = "title", nullable = false, length = 200)
     private String title;
 
-    @Lob
-    @Column(name = "file_data", columnDefinition = "LONGBLOB")
-    private byte[] file;
+    @Column(name = "pdf_link", length = 1000)
+    private String pdfLink;
 
     @Column(name = "vid_link", length = 1000)
     private String vidLink;
+    
+    @Column(name = "yt_vid_link", length = 1000)
+    private String ytVidLink;
 
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
@@ -40,19 +44,24 @@ public class SectionItem {
         super();
     }
 
-    // Parameterized constructor
-    public SectionItem(Long courseId, Long sectionId,
-                       String title, byte[] file,
-                       String vidLink, String description) {
-        this.courseId = courseId;
-        this.sectionId = sectionId;
-        this.title = title;
-        this.file = file;
-        this.vidLink = vidLink;
-        this.description = description;
-    }
+   
 
-    // Getters and Setters
+    public SectionItem(Long id, Long courseId, Long sectionId, String title, String pdfLink, String vidLink,
+			String ytVidLink, String description) {
+		super();
+		this.id = id;
+		this.courseId = courseId;
+		this.sectionId = sectionId;
+		this.title = title;
+		this.pdfLink = pdfLink;
+		this.vidLink = vidLink;
+		this.ytVidLink = ytVidLink;
+		this.description = description;
+	}
+
+
+
+	// Getters and Setters
     public Long getId() {
         return id;
     }
@@ -85,14 +94,9 @@ public class SectionItem {
         this.title = title;
     }
 
-    public byte[] getFile() {
-        return file;
-    }
+   
 
-    public void setFile(byte[] file) {
-        this.file = file;
-    }
-
+    
     public String getVidLink() {
         return vidLink;
     }
@@ -100,8 +104,17 @@ public class SectionItem {
     public void setVidLink(String vidLink) {
         this.vidLink = vidLink;
     }
+    
 
-    public String getDescription() {
+    public String getYtVidLink() {
+		return ytVidLink;
+	}
+
+	public void setYtVidLink(String ytVidLink) {
+		this.ytVidLink = ytVidLink;
+	}
+
+	public String getDescription() {
         return description;
     }
 
@@ -109,14 +122,28 @@ public class SectionItem {
         this.description = description;
     }
 
-    @Override
-    public String toString() {
-        return "SectionItem [id=" + id
-                + ", courseId=" + courseId
-                + ", sectionId=" + sectionId
-                + ", title=" + title
-                + ", file=" + (file != null ? file.length + " bytes" : "null")
-                + ", vidLink=" + vidLink
-                + ", description=" + description + "]";
-    }
+
+
+	public String getPdfLink() {
+		return pdfLink;
+	}
+
+
+
+	public void setPdfLink(String pdfLink) {
+		this.pdfLink = pdfLink;
+	}
+
+
+
+	@Override
+	public String toString() {
+		return "SectionItem [id=" + id + ", courseId=" + courseId + ", sectionId=" + sectionId + ", title=" + title
+				+ ", pdfLink=" + pdfLink + ", vidLink=" + vidLink + ", ytVidLink=" + ytVidLink + ", description="
+				+ description + "]";
+	}
+
+	
+    
+   
 }

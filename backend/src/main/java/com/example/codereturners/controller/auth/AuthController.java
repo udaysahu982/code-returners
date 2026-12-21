@@ -21,7 +21,7 @@ import com.example.codereturners.bean.User;
 import com.example.codereturners.service.UserService;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/auth")
 @CrossOrigin(origins = "http://localhost:5173")
 public class AuthController {
 	

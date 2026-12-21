@@ -2,7 +2,7 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 import {useNavigate} from 'react-router-dom';
-const API ="http://localhost:8080/api/login";
+const API ="http://localhost:8080/api/auth/login";
 
 const Login = () => {
     

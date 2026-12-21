@@ -19,7 +19,7 @@ import com.example.codereturners.service.SectionItemService;
 import jakarta.transaction.Transactional;
 
 @RestController
-@RequestMapping("/api/delete")
+@RequestMapping("/api/instructor/delete")
 @CrossOrigin(origins = "http://localhost:5173")
 @Transactional
 public class Delete {

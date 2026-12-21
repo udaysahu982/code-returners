@@ -24,11 +24,11 @@ import com.example.codereturners.bean.Course;
 import com.example.codereturners.bean.CourseForm;
 import com.example.codereturners.service.CourseSectionService;
 import com.example.codereturners.service.CourseService;
-import com.example.codereturners.service.ImageService;
+import com.example.codereturners.service.MediaService;
 import com.example.codereturners.service.SectionItemService;
 
 @RestController
-@RequestMapping("/api/course")
+@RequestMapping("/api/instructor/course")
 @CrossOrigin(origins = "http://localhost:5173")
 public class CourseOperations {
 
@@ -42,7 +42,7 @@ public class CourseOperations {
 	@Autowired
 	SectionItemService siServ;
 	@Autowired
-	ImageService imgServ;
+	MediaService imgServ;
 
     CourseOperations(Cloudinary cloudinary) {
         this.cloudinary = cloudinary;
@@ -77,24 +77,6 @@ public class CourseOperations {
 	
 	
 	
-	@PostMapping("/editCourse/{id}")
-	public String editCourse(@ModelAttribute Course course, @PathVariable Long id) {
-		
-		System.out.println("the new data is before update " + course.toString());
-		
-		 serv.updateCourse(course, id);
-		 
-		 return "redirect:/openHome";
-	}
 	
-	@RequestMapping("/deleteCourse")
-	public String deleteCourse(Long id) {
-		
-		serv.deleteCourse(id);
-		csServ.deleteAllSectionByCourseId(id);
-		siServ.deleteAllSectionItemByCourseId(id);
-		
-		return "redirect:/viewAllCourses";
-	}
 
 }

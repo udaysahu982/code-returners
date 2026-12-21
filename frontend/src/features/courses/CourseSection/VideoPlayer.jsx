@@ -1,49 +1,45 @@
 import React from 'react';
-import { getVideoSource } from './getVideoSource';
+import { getYouTubeEmbedUrl } from '../../instructor/EditCourse/media';
 
-const frame = 'mt-4 aspect-video w-full overflow-hidden rounded-xl bg-black shadow';
-
-const VideoPlayer = ({ url, title }) => {
-  const source = getVideoSource(url);
-  if (!source) return null;
-
-  if (source.type === 'iframe') {
-    return (
-      <div className={frame}>
-        <iframe
-          src={source.src}
-          title={title || 'Lesson video'}
-          className="h-full w-full"
-          allow="encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
-      </div>
-    );
-  }
-
-  if (source.type === 'file') {
-    return (
-      <div className={frame}>
-        <video
-          src={source.src}
-          controls
-          preload="metadata"
-          controlsList="nodownload"
-          className="h-full w-full"
-        />
-      </div>
-    );
-  }
+/**
+ * url   : uploaded video (Cloudinary link, or a local preview URL)
+ * ytUrl : YouTube link (any normal YouTube URL)
+ * Renders whichever of the two exist. Renders nothing if both are empty.
+ */
+const VideoPlayer = ({ url, ytUrl, title = 'Lesson', label, ytLabel }) => {
+  const embed = getYouTubeEmbedUrl(ytUrl);
+  if (!url && !embed) return null;
 
   return (
-    <a
-      href={source.src}
-      target="_blank"
-      rel="noreferrer"
-      className="mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-    >
-      ▶ Watch video
-    </a>
+    <div className="mt-4 space-y-4">
+      {url && (
+        <div>
+          {label && <p className="mb-1 text-xs font-medium text-slate-500">{label}</p>}
+          <video
+            key={url}
+            src={url}
+            controls
+            preload="metadata"
+            className="w-full rounded-lg bg-black"
+          />
+        </div>
+      )}
+
+      {embed && (
+        <div>
+          {ytLabel && <p className="mb-1 text-xs font-medium text-slate-500">{ytLabel}</p>}
+          <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+            <iframe
+              src={embed}
+              title={`${title} (YouTube)`}
+              className="h-full w-full"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 
