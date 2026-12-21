@@ -115,6 +115,11 @@ public class ViewCourses {
 			
 	}
 	
+//	find course by category id
+	public ResponseEntity<?> findByCategoryId(Long id){
+		return ResponseEntity.ok(courseService.findByCategoryId(id));
+	}
+	
 	
 	
 }
