@@ -1,5 +1,7 @@
 
 import React, { useState } from 'react';
+import CategoryFilter from './home/CategoryFilter';
+import FeaturedCourse from './home/FeaturedCourse';
 
 const courses = [
   {
@@ -60,12 +62,12 @@ const courses = [
   },
 ];
 
-const categories = [
-  { name: 'Programming', icon: '⌘', courses: 'Java, Python, C++', color: 'bg-blue-50 text-blue-700' },
-  { name: 'Web Development', icon: '</>', courses: 'React, HTML, CSS', color: 'bg-indigo-50 text-indigo-700' },
-  { name: 'Database', icon: '▤', courses: 'SQL, MySQL', color: 'bg-emerald-50 text-emerald-700' },
-  { name: 'Computer Science', icon: '◈', courses: 'DSA, Algorithms', color: 'bg-orange-50 text-orange-700' },
-];
+// const categories = [
+//   { name: 'Programming', icon: '⌘', courses: 'Java, Python, C++', color: 'bg-blue-50 text-blue-700' },
+//   { name: 'Web Development', icon: '</>', courses: 'React, HTML, CSS', color: 'bg-indigo-50 text-indigo-700' },
+//   { name: 'Database', icon: '▤', courses: 'SQL, MySQL', color: 'bg-emerald-50 text-emerald-700' },
+//   { name: 'Computer Science', icon: '◈', courses: 'DSA, Algorithms', color: 'bg-orange-50 text-orange-700' },
+// ];
 
 const COURSEAPI = "http://localhost:8080/api/courses/viewAllCourses";
 const CATEGORIEAPI = "";
@@ -73,7 +75,7 @@ const CATEGORIEAPI = "";
 const Home = () => {
 
   const [courses, setCourses] = useState([]);
-  const [categories, setCategories] = useState([]);
+  // const [categories, setCategories] = useState([]);
 
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
@@ -310,43 +312,7 @@ const Home = () => {
 
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-
-          {categories.map((category, index) => (
-            <button
-              key={index}
-              onClick={() => {
-                setActiveCategory(category.name);
-                document.getElementById('featured-courses')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="group rounded-2xl border border-slate-200 bg-white p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5"
-            >
-
-              <div className={`flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-bold ${category.color}`}>
-                {category.icon}
-              </div>
-
-              <h3 className="mt-6 text-lg font-bold text-slate-800 transition group-hover:text-blue-600">
-                {category.name}
-              </h3>
-
-              <p className="mt-2 text-sm text-slate-500">
-                {category.courses}
-              </p>
-
-              <div className="mt-6 flex items-center justify-between">
-                <span className="text-sm font-semibold text-blue-600">
-                  Explore →
-                </span>
-                <span className="text-xl text-slate-300 transition group-hover:translate-x-1 group-hover:text-blue-600">
-                  →
-                </span>
-              </div>
-
-            </button>
-          ))}
-
-        </div>
+        <CategoryFilter/>
       </section>
 
 
@@ -354,154 +320,8 @@ const Home = () => {
 
       <section id="featured-courses" className="bg-[#F7F9FC] py-20">
 
-        <div className="mx-auto max-w-7xl px-5 md:px-10">
-
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-
-            <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-blue-600">
-                Build Your Skills
-              </p>
-
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#172B4D] md:text-4xl">
-                Featured Courses
-              </h2>
-
-              <p className="mt-3 text-slate-500">
-                Discover courses designed to help you grow.
-              </p>
-            </div>
-
-            <button
-              onClick={() => {
-                setActiveCategory('All');
-                setSearch('');
-              }}
-              className="text-sm font-semibold text-blue-600 hover:text-blue-800"
-            >
-              View All Courses →
-            </button>
-
-          </div>
-
-          {/* Category Filters */}
-
-          <div className="mb-8 flex flex-wrap gap-3">
-
-            {['All', 'Programming', 'Web Development', 'Database'].map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${
-                  activeCategory === category
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-200'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-600'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-
-          </div>
-
-          {/* Course Cards */}
-
-          {filteredCourses.length > 0 ? (
-
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
-              {filteredCourses.map((course) => (
-
-                <div
-                  key={course.id}
-                  className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10"
-                >
-
-                  <div className="relative overflow-hidden">
-                    <img
-                      src={course.image}
-                      alt={course.title}
-                      className="h-48 w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-
-                    <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 shadow-sm">
-                      {course.category}
-                    </span>
-
-                  </div>
-
-                  <div className="p-5">
-
-                    <div className="flex items-center justify-between text-xs text-slate-500">
-                      <span>{course.level}</span>
-                      <span className="font-semibold text-amber-500">
-                        ★ {course.rating}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3 min-h-12 text-lg font-bold leading-6 text-slate-800 transition group-hover:text-blue-600">
-                      {course.title}
-                    </h3>
-
-                    <p className="mt-2 text-xs text-slate-500">
-                      By {course.instructor}
-                    </p>
-
-                    <div className="mt-5 flex items-center gap-4 border-b border-slate-100 pb-4 text-xs text-slate-500">
-                      <span>▤ {course.lessons}</span>
-                      <span>◷ {course.duration}</span>
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between">
-
-                      <div>
-                        <p className="text-xs text-slate-400">Course Price</p>
-                        <p className="mt-1 text-xl font-bold text-[#172B4D]">
-                          {course.price}
-                        </p>
-                      </div>
-
-                      <button
-                        onClick={() => window.location.href = '/login'}
-                        className="rounded-lg bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white"
-                      >
-                        Enroll →
-                      </button>
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-              ))}
-
-            </div>
-
-          ) : (
-
-            <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center">
-              <div className="text-4xl">🔍</div>
-              <h3 className="mt-4 text-xl font-bold text-slate-800">
-                No courses found
-              </h3>
-              <p className="mt-2 text-sm text-slate-500">
-                Try searching for another course or category.
-              </p>
-              <button
-                onClick={() => {
-                  setSearch('');
-                  setActiveCategory('All');
-                }}
-                className="mt-5 font-semibold text-blue-600"
-              >
-                Clear Filters
-              </button>
-            </div>
-
-          )}
-
-        </div>
+          <FeaturedCourse/>
+       
       </section>
 
 
