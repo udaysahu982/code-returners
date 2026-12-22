@@ -116,8 +116,15 @@ public class ViewCourses {
 	}
 	
 //	find course by category id
-	public ResponseEntity<?> findByCategoryId(Long id){
-		return ResponseEntity.ok(courseService.findByCategoryId(id));
+	@GetMapping("/findByCategoryId/{categoryId}")
+	public ResponseEntity<?> findByCategoryId(@PathVariable Long categoryId){
+		List<Course> course = courseService.findByCategoryId(categoryId);
+		
+		if(course == null || course.isEmpty()) {
+			return ResponseEntity.ok("not found");
+		}
+		
+		return ResponseEntity.ok(course);
 	}
 	
 	

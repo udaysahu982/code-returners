@@ -3,18 +3,25 @@ import axios from 'axios';
 import CourseCard from '../../features/courses/CourseCard';
 
 const COURSEAPI = 'http://localhost:8080/api/courses/viewAllCourses';
-const CATEGORY_URL = 'http://localhost:8080/api/category';
-const CATEGORIEAPI = `${CATEGORY_URL}/viewAllCategory`;
+const CATEGORYBYID = 'http://localhost:8080/api/courses//findByCategoryId';
+const CATEGORIEAPI = `http://localhost:8080/api/category/viewAllCategory`;
 
 // Finds the category id whether your Course sends categoryId or a category object
 const getCategoryId = (course) =>
-  course.categoryId ?? course.courseCategoryId ?? course.category?.id ?? course.category;
+  course.categoryId ?? 
+  course.courseCategoryId ?? 
+  course.category?.id ?? 
+  course.category;
 
-const FeaturedCourse = ({ activeCategory, setActiveCategory, search, setSearch }) => {
+const FeaturedCourse = ({ 
+  activeCategory, setActiveCategory, 
+    search, setSearch 
+  }) => {
   const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [categoryId, setCategoryId] = useState();
 
   // Categories: load once
   useEffect(() => {
@@ -33,7 +40,7 @@ const FeaturedCourse = ({ activeCategory, setActiveCategory, search, setSearch }
       setError('');
       const url = activeCategory === 'All'
         ? COURSEAPI
-        : `${CATEGORY_URL}/${activeCategory}/courses`;
+        : `${CATEGORYBYID}/${categoryId}`;
 
       try {
         const resp = await axios.get(url, { signal: controller.signal });
