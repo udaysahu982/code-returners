@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.codereturners.bean.Category;
+import com.example.codereturners.bean.Course;
 import com.example.codereturners.repository.CategoryRepo;
 
 import jakarta.transaction.Transactional;
@@ -48,6 +49,8 @@ public class CategoryService {
         repo.deleteById(id);
     }
 
+    
+    
 	
 	
 }

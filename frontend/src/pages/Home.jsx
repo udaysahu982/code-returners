@@ -312,7 +312,9 @@ const Home = () => {
 
         </div>
 
+
         <CategoryFilter setActiveCategory={setActiveCategory}/>
+
       </section>
 
 
