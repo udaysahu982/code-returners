@@ -3,6 +3,9 @@ import axios from 'axios';
 
 const CATEGORIEAPI = 'http://localhost:8080/api/category/viewAllCategory';
 
+// How many category cards to show before "Show all"
+const VISIBLE_COUNT = 6;
+
 // Icon and colour for each category (Tailwind needs the class names in the code)
 const styles = {
   'Programming': { icon: '⌘', color: 'bg-blue-50 text-blue-700' },
@@ -12,28 +15,62 @@ const styles = {
 };
 const defaultStyle = { icon: '✦', color: 'bg-blue-50 text-blue-700' };
 
-const VISIBLE_COUNT = 6;
+// One category card
+const CategoryCard = ({ category, onSelect }) => {
+  const { icon, color } = styles[category.name] || defaultStyle;
 
+  return (
+    <button
+      onClick={() => onSelect(category.id)}
+      className="group rounded-2xl border border-slate-200 bg-white p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5"
+    >
+
+      <div className={`flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-bold ${color}`}>
+        {icon}
+      </div>
+
+      <h3 className="mt-6 text-lg font-bold text-slate-800 transition group-hover:text-blue-600">
+        {category.name}
+      </h3>
+
+      {/* Blank for now: the Category bean only has id and name */}
+      <p className="mt-2 text-sm text-slate-500">
+        {category.courses}
+      </p>
+
+      <div className="mt-6 flex items-center justify-between">
+        <span className="text-sm font-semibold text-blue-600">
+          Explore →
+        </span>
+        <span className="text-xl text-slate-300 transition group-hover:translate-x-1 group-hover:text-blue-600">
+          →
+        </span>
+      </div>
+
+    </button>
+  );
+};
+
+// setActiveCategory comes from Home.jsx
 const CategoryFilter = ({ setActiveCategory }) => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false); // false = only the first 6 are shown
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const categoryResp = await axios.get(CATEGORIEAPI);
-        setCategories(categoryResp.data);
-      } catch (err) {
-        setError(err.message || 'Something went wrong');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
+    axios
+      .get(CATEGORIEAPI)
+      .then((resp) => setCategories(resp.data))
+      .catch((err) => setError(err.message || 'Something went wrong'))
+      .finally(() => setLoading(false));
   }, []);
+
+  // Select the category, then scroll down to the courses
+  const selectCategory = (categoryId) => {
+    setActiveCategory(categoryId);
+    document.getElementById('featured-courses')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   if (loading) {
     return <p className="py-10 text-center text-slate-500">Loading categories...</p>;
@@ -47,47 +84,12 @@ const CategoryFilter = ({ setActiveCategory }) => {
 
   return (
     <div>
-    <div id="category-list" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-      {visibleCategories.map((category, index) => {
-        const { icon, color } = styles[category.name] || defaultStyle;
-
-        return (
-          <button
-            key={category.id ?? index}
-            onClick={() => {
-              setActiveCategory(category.name);
-              document.getElementById('featured-courses')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="group rounded-2xl border border-slate-200 bg-white p-6 text-left transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/5"
-          >
-
-            <div className={`flex h-14 w-14 items-center justify-center rounded-2xl text-xl font-bold ${color}`}>
-              {icon}
-            </div>
-
-            <h3 className="mt-6 text-lg font-bold text-slate-800 transition group-hover:text-blue-600">
-              {category.name}
-            </h3>
-
-            <p className="mt-2 text-sm text-slate-500">
-              {category.courses}
-            </p>
-
-            <div className="mt-6 flex items-center justify-between">
-              <span className="text-sm font-semibold text-blue-600">
-                Explore →
-              </span>
-              <span className="text-xl text-slate-300 transition group-hover:translate-x-1 group-hover:text-blue-600">
-                →
-              </span>
-            </div>
-
-          </button>
-        );
-      })}
-
-    </div>
+      <div id="category-list" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {visibleCategories.map((category) => (
+          <CategoryCard key={category.id} category={category} onSelect={selectCategory} />
+        ))}
+      </div>
 
       {categories.length > VISIBLE_COUNT && (
         <div className="mt-8 text-center">
@@ -102,6 +104,7 @@ const CategoryFilter = ({ setActiveCategory }) => {
           </button>
         </div>
       )}
+
     </div>
   );
 };

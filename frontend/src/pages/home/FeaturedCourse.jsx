@@ -3,71 +3,64 @@ import axios from 'axios';
 import CourseCard from '../../features/courses/CourseCard';
 
 const COURSEAPI = 'http://localhost:8080/api/courses/viewAllCourses';
-const CATEGORYBYID = 'http://localhost:8080/api/courses//findByCategoryId';
-const CATEGORIEAPI = `http://localhost:8080/api/category/viewAllCategory`;
+const CATEGORYBYID = 'http://localhost:8080/api/courses/findByCategoryId';
+const CATEGORIEAPI = 'http://localhost:8080/api/category/viewAllCategory';
 
-// Finds the category id whether your Course sends categoryId or a category object
-const getCategoryId = (course) =>
-  course.categoryId ?? 
-  course.courseCategoryId ?? 
-  course.category?.id ?? 
-  course.category;
-
-const FeaturedCourse = ({ 
-  activeCategory, setActiveCategory, 
-    search, setSearch 
-  }) => {
+// activeCategory, search and their setters live in Home.jsx,
+// so the category cards and the search box can control this section too
+const FeaturedCourse = ({ activeCategory = 'All', setActiveCategory, search = '', setSearch }) => {
   const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [categoryId, setCategoryId] = useState();
 
-  // Categories: load once
+  // 1. Load all categories once (for the filter buttons)
   useEffect(() => {
     axios
       .get(CATEGORIEAPI)
       .then((resp) => setCategories(resp.data))
-      .catch((err) => setError(err.message || 'Something went wrong'));
+      .catch((err) => console.error('Could not load categories', err));
   }, []);
 
-  // Courses: query the backend every time the selected category changes
+  // 2. Load courses every time the selected category changes
   useEffect(() => {
-    const controller = new AbortController();
+    let ignore = false; // true when the user already picked another category
 
-    const fetchCourses = async () => {
-      setLoading(true);
-      setError('');
-      const url = activeCategory === 'All'
+    const url =
+      activeCategory === 'All'
         ? COURSEAPI
-        : `${CATEGORYBYID}/${categoryId}`;
+        : `${CATEGORYBYID}/${activeCategory}`; // activeCategory is the category id
 
-      try {
-        const resp = await axios.get(url, { signal: controller.signal });
-        setCourses(resp.data);
-        setLoading(false);
-      } catch (err) {
-        if (!axios.isCancel(err)) {
-          setError(err.message || 'Something went wrong');
-          setLoading(false);
-        }
-      }
+    setLoading(true);
+    setError('');
+
+    axios
+      .get(url)
+      .then((resp) => {
+        if (!ignore) setCourses(resp.data);
+      })
+      .catch((err) => {
+        if (!ignore) setError(err.message || 'Something went wrong');
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+
+    return () => {
+      ignore = true;
     };
-
-    fetchCourses();
-    // cancel the old request if the user picks another category quickly
-    return () => controller.abort();
   }, [activeCategory]);
 
-  const getCategoryName = (id) =>
-    categories.find((category) => String(category.id) === String(id))?.name ?? '';
+  // The course bean stores the category as category_id
+  const getCategoryName = (categoryId) =>
+    categories.find((category) => category.id === categoryId)?.name ?? '';
 
-  const term = search.toLowerCase();
-
-  // The backend filters by category; this only applies the search box
-  const filteredCourses = courses.filter((course) =>
-    (course.title ?? '').toLowerCase().includes(term) ||
-    getCategoryName(getCategoryId(course)).toLowerCase().includes(term)
+  // The backend already filtered by category; this only applies the search box
+  const searchText = search.toLowerCase();
+  const filteredCourses = courses.filter(
+    (course) =>
+      (course.title ?? '').toLowerCase().includes(searchText) ||
+      getCategoryName(course.category_id).toLowerCase().includes(searchText)
   );
 
   const viewAll = () => {
@@ -106,63 +99,56 @@ const FeaturedCourse = ({
         {filteredCourses.map((course) => (
           <CourseCard
             key={course.id}
-            course={{
-              ...course,
-              category: getCategoryName(getCategoryId(course)),
-              price: typeof course.price === 'number'
-                ? `₹${course.price.toLocaleString('en-IN')}`
-                : course.price,
-            }}
+            e={course}
           />
         ))}
       </div>
     );
   };
 
+  // The <section id="featured-courses"> wrapper is already in Home.jsx
   return (
-    <section id="featured-courses" className="bg-[#F7F9FC] py-20">
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
+    <div className="mx-auto max-w-7xl px-5 md:px-10">
 
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-blue-600">
-              Build Your Skills
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#172B4D] md:text-4xl">
-              Featured Courses
-            </h2>
-            <p className="mt-3 text-slate-500">
-              Discover courses designed to help you grow.
-            </p>
-          </div>
-
-          <button onClick={viewAll} className="text-sm font-semibold text-blue-600 hover:text-blue-800">
-            View All Courses →
-          </button>
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-widest text-blue-600">
+            Build Your Skills
+          </p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#172B4D] md:text-4xl">
+            Featured Courses
+          </h2>
+          <p className="mt-3 text-slate-500">
+            Discover courses designed to help you grow.
+          </p>
         </div>
 
-        {/* Category Filters */}
-        <div className="mb-8 flex flex-wrap gap-3">
-          {[{ id: 'All', name: 'All' }, ...categories].map((category) => (
-            <button
-              key={category.id}
-              onClick={() => setActiveCategory(category.id)}
-              className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${
-                String(activeCategory) === String(category.id)
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-200'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-600'
-              }`}
-            >
-              {category.name}
-            </button>
-          ))}
-        </div>
-
-        {/* Course Cards */}
-        {renderCourses()}
-
+        <button onClick={viewAll} className="text-sm font-semibold text-blue-600 hover:text-blue-800">
+          View All Courses →
+        </button>
       </div>
-    </section>
+
+      {/* Category Filters */}
+      <div className="mb-8 flex flex-wrap gap-3">
+        {[{ id: 'All', name: 'All' }, ...categories].map((category) => (
+          <button
+            key={category.id}
+            onClick={() => setActiveCategory(category.id)}
+            className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${
+              activeCategory === category.id
+                ? 'bg-blue-600 text-white shadow-md shadow-blue-200'
+                : 'border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-600'
+            }`}
+          >
+            {category.name}
+          </button>
+        ))}
+      </div>
+
+      {/* Course Cards */}
+      {renderCourses()}
+
+    </div>
   );
 };
 

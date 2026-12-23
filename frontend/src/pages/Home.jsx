@@ -69,7 +69,7 @@ const courses = [
 //   { name: 'Computer Science', icon: '◈', courses: 'DSA, Algorithms', color: 'bg-orange-50 text-orange-700' },
 // ];
 
-const COURSEAPI = "http://localhost:8080/api/courses/viewAllCourses";
+const COURSEAPI = "";
 const CATEGORIEAPI = "";
 
 const Home = () => {
@@ -312,7 +312,9 @@ const Home = () => {
 
         </div>
 
-        <CategoryFilter/>
+
+        <CategoryFilter setActiveCategory={setActiveCategory}/>
+
       </section>
 
 
@@ -320,7 +322,11 @@ const Home = () => {
 
       <section id="featured-courses" className="bg-[#F7F9FC] py-20">
 
-          <FeaturedCourse/>
+          <FeaturedCourse 
+           activeCategory={activeCategory}
+          setActiveCategory={setActiveCategory}
+          search={search}
+          setSearch={setSearch}/>
        
       </section>
 
