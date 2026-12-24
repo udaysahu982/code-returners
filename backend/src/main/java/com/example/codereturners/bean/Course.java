@@ -16,7 +16,7 @@ public class Course {
 	private Long id;
 	
 	private Long facultyId;
-	private Long category_id;
+	private Long categoryId;
 	private String title;
 	private String description;
 	private String level;
@@ -31,12 +31,12 @@ public class Course {
 	}
 
 
-	public Course(Long id, Long facultyId, Long category_id, String title, String description, String level, double price,
+	public Course(Long id, Long facultyId, Long categoryId, String title, String description, String level, double price,
 			LocalDateTime creationDate, String imageUrl) {
 		super();
 		this.id = id;
 		this.facultyId = facultyId;
-		this.category_id = category_id;
+		this.categoryId = categoryId;
 		this.title = title;
 		this.description = description;
 		this.level = level;
@@ -66,13 +66,13 @@ public class Course {
 	}
 
 
-	public Long getCategory_id() {
-		return category_id;
+	public Long getCategoryId() {
+		return categoryId;
 	}
 
 
-	public void setCategory_id(Long category_id) {
-		this.category_id = category_id;
+	public void setCategoryId(Long categoryId) {
+		this.categoryId = categoryId;
 	}
 
 
@@ -138,7 +138,7 @@ public class Course {
 
 	@Override
 	public String toString() {
-		return "Course [id=" + id + ", facultyId=" + facultyId + ", category_id=" + category_id + ", title=" + title
+		return "Course [id=" + id + ", facultyId=" + facultyId + ", category_id=" + categoryId + ", title=" + title
 				+ ", description=" + description + ", level=" + level + ", price=" + price + ", creationDate="
 				+ creationDate + ", imageUrl=" + imageUrl + "]";
 	}

@@ -11,5 +11,7 @@ import com.example.codereturners.bean.Course;
 public interface CourseRepo extends JpaRepository<Course, Long>  {
 	
 	List<Course> findByFacultyId(Long facultyId);
+	
+	List<Course> findByCategoryId(Long categoryId);
 
 }

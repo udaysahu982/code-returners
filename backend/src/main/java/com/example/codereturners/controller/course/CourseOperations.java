@@ -62,7 +62,7 @@ public class CourseOperations {
 		Course course = new Course();
 		
 		course.setFacultyId(courseForm.getFacultyId());
-		course.setCategory_id(courseForm.getCategory_id());
+		course.setCategoryId(courseForm.getCategory_id());
 	    course.setTitle(courseForm.getTitle());
 	    course.setDescription(courseForm.getDescription());
 	    course.setLevel(courseForm.getLevel());
