@@ -115,6 +115,13 @@ public class ViewCourses {
 			
 	}
 	
+	@GetMapping("/findByCategoryId/{categoryId}")
+	public ResponseEntity<?> findByCategoryId(@PathVariable Long categoryId){
+		
+		List<Course> courses = courseService.findByCategoryId(categoryId);
+		
+		return ResponseEntity.ok(courses);
+	}
 	
 	
 }

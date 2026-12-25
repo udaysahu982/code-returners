@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
-const CATEGORIEAPI = 'http://localhost:8080/api/category/viewAllCategory';
+const CATEGORIEAPI = 'http://localhost:8080/api/category/viewAllCategories';
 
 // How many category cards to show before "Show all"
 const VISIBLE_COUNT = 6;
