@@ -71,7 +71,7 @@ public class Course {
 	}
 
 
-	public void setCategoryId(Long categoryId) {
+	public void setCategory_id(Long categoryId) {
 		this.categoryId = categoryId;
 	}
 
@@ -138,7 +138,7 @@ public class Course {
 
 	@Override
 	public String toString() {
-		return "Course [id=" + id + ", facultyId=" + facultyId + ", category_id=" + categoryId + ", title=" + title
+		return "Course [id=" + id + ", facultyId=" + facultyId + ", categoryId=" + categoryId + ", title=" + title
 				+ ", description=" + description + ", level=" + level + ", price=" + price + ", creationDate="
 				+ creationDate + ", imageUrl=" + imageUrl + "]";
 	}

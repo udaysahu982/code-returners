@@ -2,69 +2,41 @@ import React from 'react'
 import Logo from './Logo'
 import Searchbar from './Searchbar'
 import Menu from '../smallcomponent/Menu'
-import { useNavigate } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 
-const Navbar = ({onMenuClick}) => {
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/courses', label: 'Courses' },
+  { to: '/aboutus', label: 'About Us' },
+  { to: '/contactus', label: 'Contact Us' },
+  { to: '/student', label: 'My Dashboard' },
+]
 
-  const navigate = useNavigate();
+const linkClass = ({ isActive }) =>
+  isActive
+    ? 'text-blue-600 font-semibold transition'
+    : 'text-gray-600 font-medium hover:text-blue-600 transition'
 
-  const homePage = () =>{
-        navigate('/');
-  }
-
-   const coursesPage = () =>{
-        navigate('/courses');
-  }
-
-   const aboutusPage = () =>{
-        navigate('/aboutus');
-  }
-
-   const contactusPage = () =>{
-        navigate('/contactus');
-  }
-
-  const  dashboardPage = () =>{
-    navigate('/student')
-  }
-
+const Navbar = ({ onMenuClick }) => {
   return (
-     <header className="w-full h-20 px-6 md:px-12 lg:px-20 flex items-center justify-between bg-white shadow-md">
+    <header className="w-full h-20 px-6 md:px-12 lg:px-20 flex items-center justify-between bg-white shadow-md">
 
-      
-        <Logo/>
+      <Logo />
 
       {/* Navigation Links */}
       <nav className="hidden md:flex items-center gap-8">
-        <a className="text-blue-600 font-semibold cursor-pointer hover:text-blue-700" onClick={homePage}>
-          Home
-        </a>
-
-        <a  className="text-gray-600 font-medium cursor-pointer hover:text-blue-600 transition" onClick={coursesPage}>
-          Courses
-        </a>
-
-        <a  className="text-gray-600 font-medium cursor-pointer hover:text-blue-600 transition" onClick={aboutusPage}>
-          About Us
-        </a>
-
-        <a className="text-gray-600 font-medium cursor-pointer hover:text-blue-600 transition" onClick={contactusPage}>
-          Contact Us
-        </a>
-         <a className="text-gray-600 font-medium cursor-pointer hover:text-blue-600 transition" onClick={dashboardPage}>
-          My Dashboard
-        </a>
+        {links.map(({ to, label }) => (
+          // "end" stops Home from staying blue on every page
+          <NavLink key={to} to={to} end={to === '/'} className={linkClass}>
+            {label}
+          </NavLink>
+        ))}
       </nav>
 
       {/* Search Bar and Menu */}
       <div className="flex items-center gap-5">
-
-        {/* Search */}
-       <Searchbar/>
-
-        {/* Three Line Menu */}
-        <Menu type="open" onClick={onMenuClick}/>
-
+        <Searchbar />
+        <Menu type="open" onClick={onMenuClick} />
       </div>
 
     </header>

@@ -322,11 +322,7 @@ const Home = () => {
 
       <section id="featured-courses" className="bg-[#F7F9FC] py-20">
 
-          <FeaturedCourse 
-           activeCategory={activeCategory}
-          setActiveCategory={setActiveCategory}
-          search={search}
-          setSearch={setSearch}/>
+          <FeaturedCourse />
        
       </section>
 

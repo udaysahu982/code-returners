@@ -48,10 +48,10 @@ public class CourseService {
 		return repo.findByFacultyId(facultyId);
 	}
 	
-	public List<Course> findByCategoryId(Long id) {
-    	return repo.findByCategoryId(id);
-    }
-	
+	public List<Course> findByCategoryId(Long categoryId){
+		List<Course> courses = repo.findByCategoryId(categoryId);		
+		return courses;
+	}
 
 
 }
