@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import CourseCard from '../../features/courses/CourseCard';
+import { useNavigate } from 'react-router-dom';
 
 const COURSEAPI = 'http://localhost:8080/api/courses/viewAllCourses';
 const COURSEBYID = 'http://localhost:8080/api/courses/findByCategoryId';
@@ -14,6 +15,11 @@ const FeaturedCourse = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activeCategory, setActiveCategory] = useState(0);
+  const navigate = useNavigate();
+
+  const showCourse =(courseId)=>{
+    navigate(`/student/viewCourse/${courseId}`);
+  }
 
   // 1. Load all categories once (for the filter buttons)
   useEffect(() => {
@@ -101,6 +107,7 @@ const FeaturedCourse = () => {
           <CourseCard
             key={course.id}
             e={course}
+            onClick={ () => showCourse(course.id)}
           />
         ))}
       </div>
