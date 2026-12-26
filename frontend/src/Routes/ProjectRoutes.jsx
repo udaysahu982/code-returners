@@ -76,7 +76,7 @@ const ProjectRoutes = () => {
 
 
         <Route path="/studentsignup" element={<Studentsignup/>}/>
-        <Route path="//instructorsignup" element={<Instructorsignup/>}/>
+        <Route path="/instructorsignup" element={<Instructorsignup/>}/>
         <Route path="/login" element={<Login/>}/>
       </Routes>
    </BrowserRouter>
