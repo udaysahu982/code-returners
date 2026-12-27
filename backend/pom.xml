@@ -82,12 +82,19 @@
     		 <artifactId>cloudinary-http44</artifactId>
     		 <version>1.39.0</version>
 		</dependency>
-		<!-- Spring Security 
+		<!-- Spring Security -->
 		<dependency>
 		    <groupId>org.springframework.boot</groupId>
 		    <artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
-		 -->
+		
+		
+		<!-- Spring security test -->
+		<dependency>
+    		<groupId>org.springframework.boot</groupId>
+    		<artifactId>spring-boot-starter-security-test</artifactId>
+    		<scope>test</scope>
+		</dependency>
 		
 				<!-- Spring Security 
 		

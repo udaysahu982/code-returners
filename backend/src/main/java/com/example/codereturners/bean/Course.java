@@ -71,7 +71,7 @@ public class Course {
 	}
 
 
-	public void setCategory_id(Long categoryId) {
+	public void setCategoryId(Long categoryId) {
 		this.categoryId = categoryId;
 	}
 
