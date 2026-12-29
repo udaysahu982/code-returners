@@ -8,6 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,14 +23,33 @@ import com.example.codereturners.bean.Role;
 import com.example.codereturners.bean.User;
 import com.example.codereturners.service.UserService;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin(origins = "http://localhost:5173")
 public class AuthController {
 	
-	@Autowired
-	UserService serv;
 	
+	
+	
+	private final AuthenticationManager authenticationManager;
+	private final SecurityContextRepository contextRepository;
+	private final UserService serv;
+	private final PasswordEncoder passwordEncoder;
+	
+	
+	
+	public AuthController(AuthenticationManager authenticationManager, SecurityContextRepository contextRepository,
+			UserService serv, PasswordEncoder passwordEncoder) {
+		super();
+		this.authenticationManager = authenticationManager;
+		this.contextRepository = contextRepository;
+		this.serv = serv;
+		this.passwordEncoder = passwordEncoder;
+	}
+
 	@PostMapping("/studentsignup")
 	public ResponseEntity<?> studentRegister(@RequestBody User user) {
 	
@@ -83,7 +105,10 @@ public class AuthController {
 	}
 	
 	@PostMapping("/login")
-	public ResponseEntity<?> studentLogin(@RequestBody LoginRequest request){
+	public ResponseEntity<?> login(
+			@RequestBody LoginRequest request, 
+			HttpServletRequest httpRequest, 
+			HttpServletResponse httpResponse){
 	
 		String identifier = request.getIdentifier();
 		String password = request.getPassword();
