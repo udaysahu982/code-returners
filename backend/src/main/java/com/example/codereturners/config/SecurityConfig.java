@@ -28,8 +28,8 @@ public class SecurityConfig {
 	    PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
 
 	    @Bean
-	    AuthenticationManager authenticationManager(AuthenticationConfiguration cfg) throws Exception {
-	        return cfg.getAuthenticationManager();
+	    AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+	        return config.getAuthenticationManager();
 	    }
 
 	    @Bean
@@ -38,7 +38,9 @@ public class SecurityConfig {
 	    }
 
 	    @Bean
-	    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+	    SecurityFilterChain filterChain(
+	    		HttpSecurity http,
+	    		SecurityContextRepository contextRepository) throws Exception {
 	        http
 	            .cors(Customizer.withDefaults())
 	            .csrf(csrf -> csrf.disable())   // fine for dev; see note below
