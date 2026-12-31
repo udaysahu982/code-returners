@@ -2,7 +2,9 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 import {useNavigate} from 'react-router-dom';
+import { getCsrfHeaders } from '../../api/csrf/getCsrfToken';
 const API ="http://localhost:8080/api/auth/login";
+
 
 const Login = () => {
     
@@ -26,13 +28,29 @@ const Login = () => {
 
         try{
             console.log("login details are submitting",form);
-    const response = await axios.post(API,form)
+    const response = await axios.post(API,form,
+        { withCredentials : true,
+            headers:getCsrfHeaders()
+        });
+
     const user = response.data;
-            setIsError(false)
-            setMessage("Login Success")
-            setForm({identifier:"", password:""})
+
+            setIsError(false);
+            setMessage("Login Success");
+
+            setForm({
+                identifier:"", 
+                password:""
+            });
+
+             // STEP 3: Get a fresh CSRF token after login
+            await getCsrfToken();
+
+            // STEP 4: Check user role and navigate
             const role = user.role;
+
             alert("login");
+            
             if(role === "ROLE_STUDENT"){
                 navigate("/student");
             }
