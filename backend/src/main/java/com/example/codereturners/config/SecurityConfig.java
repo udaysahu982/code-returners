@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -15,6 +15,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.web.csrf.CsrfTokenRepository;
+import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -36,16 +38,20 @@ public class SecurityConfig {
 	    SecurityContextRepository securityContextRepository() {
 	        return new HttpSessionSecurityContextRepository();
 	    }
+	    @Bean
+	    CsrfTokenRepository csrfTokenRepository() {
+	        return new HttpSessionCsrfTokenRepository();
+	    }
 
 	    @Bean
-	    SecurityFilterChain filterChain(
-	    		HttpSecurity http,
-	    		SecurityContextRepository contextRepository) throws Exception {
+	    SecurityFilterChain filterChain(HttpSecurity http, CsrfTokenRepository csrfTokenRepository) throws Exception {
 	        http
-	            .cors(Customizer.withDefaults())
-	            .csrf(csrf -> csrf.disable())   // fine for dev; see note below
+	            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+	            
+	            .csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository))   // fine for dev; see note below
 	            .authorizeHttpRequests(auth -> auth
-	                .requestMatchers("/api/auth/login", "/api/auth/studentsignup", "/api/auth/instructorsignup").permitAll()
+	            	.requestMatchers(HttpMethod.GET,"/api/auth/csrf").permitAll()
+	                .requestMatchers(HttpMethod.POST ,"/api/auth/login", "/api/auth/studentsignup", "/api/auth/instructorsignup").permitAll()
 	                .requestMatchers("/api/admin/**").hasRole("ADMIN")
 	                .requestMatchers("/api/instructor/**").hasRole("INSTRUCTOR")
 	                .requestMatchers("/api/student/**").hasRole("STUDENT")

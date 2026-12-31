@@ -15,7 +15,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "users")
-public class User {
+public class AppUser {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -31,12 +31,12 @@ public class User {
 	private Role role;
 	
 	
-	public User() {
+	public AppUser() {
 		super();
 	}
 
 
-	public User(Long id, String name, String email, String phone, String pass, LocalDateTime regDate, Role role) {
+	public AppUser(Long id, String name, String email, String phone, String pass, LocalDateTime regDate, Role role) {
 		super();
 		this.id = id;
 		this.name = name;

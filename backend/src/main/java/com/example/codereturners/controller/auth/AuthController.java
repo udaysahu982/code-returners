@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.codereturners.bean.LoginRequest;
 import com.example.codereturners.bean.Role;
-import com.example.codereturners.bean.User;
+import com.example.codereturners.bean.AppUser;
 import com.example.codereturners.service.UserService;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -51,7 +51,7 @@ public class AuthController {
 	}
 
 	@PostMapping("/studentsignup")
-	public ResponseEntity<?> studentRegister(@RequestBody User user) {
+	public ResponseEntity<?> studentRegister(@RequestBody AppUser user) {
 	
 		if(serv.existsByEmail(user.getEmail())) {
 			 return ResponseEntity
@@ -78,7 +78,7 @@ public class AuthController {
 	}
 	
 	@PostMapping("/instructorsignup")
-	public ResponseEntity<?> instructorRegister(@RequestBody User user) {
+	public ResponseEntity<?> instructorRegister(@RequestBody AppUser user) {
 	
 		if(serv.existsByEmail(user.getEmail())) {
 			 return ResponseEntity
@@ -117,7 +117,7 @@ public class AuthController {
 			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Missing credentials");
 		}
 				
-		User user=serv.findByEmailOrPhone(identifier, identifier);
+		AppUser user=serv.findByEmailOrPhone(identifier, identifier);
 		
 		if(user == null || !password.equals(user.getPass())) {
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid Credentials");
