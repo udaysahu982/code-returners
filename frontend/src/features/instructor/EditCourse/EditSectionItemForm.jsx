@@ -5,7 +5,7 @@ import PdfViewer from '../../courses/CourseSection/PdfViewer';
 import useObjectUrl from './useObjectUrl';
 import { getYouTubeEmbedUrl } from './media';
 
-const API = 'http://localhost:8080/api/edit';
+const API = 'http://localhost:8080/api/instructor/section';
 const MAX_VIDEO_MB = 500; // keep in sync with spring.servlet.multipart.max-file-size
 const MAX_PDF_MB = 10; // Cloudinary free plan limit for non-video files
 

@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import useBasePath from "../../../hooks/useBasePath";
 
 // Backend API URLs
-const API = "http://localhost:8080/api/course/createcourse";
+const API = "http://localhost:8080/api/instructor/course/createcourse";
 
 const CATEGORYAPI =
     "http://localhost:8080/api/category/viewAllCategories";

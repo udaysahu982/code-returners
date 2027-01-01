@@ -18,9 +18,5 @@ public class ViewChapters {
 	@Autowired
 	CourseSectionService sectionServ;
 	
-	@GetMapping("/{courseId}")
-	public ResponseEntity<?> getChapter(@PathVariable Long courseId) {
 	
-		return ResponseEntity.ok(sectionServ.findByCourseId(courseId));
-	}
 }

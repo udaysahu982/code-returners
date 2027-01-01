@@ -1,7 +1,7 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 
-const API = 'http://localhost:8080/api/edit';
+const API = 'http://localhost:8080/api/instructor/chapter';
 
 const EditChapterForm = ({ chapter, onUpdated, onCancel }) => {
   const [title, setTitle] = useState(chapter.title || ''); // pre-filled

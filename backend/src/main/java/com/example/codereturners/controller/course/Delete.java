@@ -31,41 +31,10 @@ public class Delete {
 	@Autowired
 	SectionItemService itemServ;
 	
-	@DeleteMapping("/deleteCourse/{id}")
-	public ResponseEntity<?> deleteCourse(@PathVariable Long id){
-		
-		itemServ.deleteAllSectionItemByCourseId(id);
-		sectionServ.deleteAllSectionByCourseId(id);
-		serv.deleteCourse(id);
-		
-		return ResponseEntity.ok().build();
-		
-	}
-
-
-	@DeleteMapping("/deleteChapter/{id}")
-	public ResponseEntity<?> deleteChapter(@PathVariable Long id){
-		
-	 CourseSection section = sectionServ.findById(id);
-	 if(section == null) {
-		  return ResponseEntity.notFound().build();
-	 }
-	 
-	 sectionServ.deleteSection(id);
-	 itemServ.deleteAllSectionItemBySectionId(id);
-	 
-	 return ResponseEntity.ok().build();	
-	}
 	
-	@DeleteMapping("/deleteSectionItem/{id}")
-	public ResponseEntity<?> deleteSectionItem(@PathVariable Long id){
-		
-		SectionItem item = itemServ.findById(id);
-		if(item == null ) return ResponseEntity.notFound().build();
-		
-		itemServ.deleteSectionItem(id);
-		
-		return ResponseEntity.ok().build();
-		
-	}
+
+
+	
+	
+	
 }
