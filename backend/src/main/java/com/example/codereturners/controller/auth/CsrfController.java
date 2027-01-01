@@ -1,4 +1,4 @@
-package com.example.codereturners.controller.csrf;
+package com.example.codereturners.controller.auth;
 
 import java.util.Map;
 

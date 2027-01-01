@@ -25,15 +25,4 @@ public class ViewChapterSections {
 	@Autowired
 	SectionItemService sectionService;
 	
-	@PostMapping("/sectionItems")
-	public ResponseEntity<?> getSectionItems(@RequestBody Map<String, Object> req) {
-		
-		System.out.println("The getSection Item is called");
-		
-		Long courseId = Long.valueOf(req.get("courseId").toString());
-		Long sectionId = Long.valueOf(req.get("sectionId").toString());
-		
-		List<SectionItem> allSectionItems = sectionService.findItemsByCourseAndSectionId(courseId, sectionId);
-		return ResponseEntity.ok(allSectionItems);
-	}
 }

@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import EditSectionItemForm from './EditSectionItemForm';
 
 const API = 'http://localhost:8080/api/viewChapters';
-const DELETEAPI = 'http://localhost:8080/api/delete';
+const DELETEAPI = 'http://localhost:8080/api/instructor/section';
 
 const SectionItemCard = ({ item, onChanged }) => {
   const [editing, setEditing] = useState(false);

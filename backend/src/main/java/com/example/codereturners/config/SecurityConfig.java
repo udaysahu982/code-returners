@@ -50,7 +50,7 @@ public class SecurityConfig {
 	            
 	            .csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository))   // fine for dev; see note below
 	            .authorizeHttpRequests(auth -> auth
-	            	.requestMatchers(HttpMethod.GET,"/api/auth/csrf").permitAll()
+	            	.requestMatchers(HttpMethod.GET,"/api/auth/csrf","/api/courses","/api/category").permitAll()
 	                .requestMatchers(HttpMethod.POST ,"/api/auth/login", "/api/auth/studentsignup", "/api/auth/instructorsignup").permitAll()
 	                .requestMatchers("/api/admin/**").hasRole("ADMIN")
 	                .requestMatchers("/api/instructor/**").hasRole("INSTRUCTOR")

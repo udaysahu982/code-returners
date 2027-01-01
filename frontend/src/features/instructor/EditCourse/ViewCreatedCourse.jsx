@@ -5,7 +5,7 @@ import AddChapterForm from './AddChapterForm';
 import ChapterAccordion from './ChapterAccordion';
 import CourseInfoCard from './CourseInfoCard';
 
-const API = 'http://localhost:8080/api';
+const API = 'http://localhost:8080/api/instructor';
 
 const ViewCreatedCourse = () => {
   const { courseId } = useParams();
@@ -23,8 +23,8 @@ const ViewCreatedCourse = () => {
         setError('');
 
         const [courseResp, chapterResp] = await Promise.all([
-          axios.get(`${API}/courses/viewCourse/${courseId}`),
-          axios.get(`${API}/viewChapters/${courseId}`),
+          axios.get(`${API}/course/viewCourse/${courseId}`),
+          axios.get(`${API}/chapter/viewChapters/${courseId}`),
         ]);
 
         setCourse(courseResp.data);

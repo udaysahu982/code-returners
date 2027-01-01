@@ -6,8 +6,8 @@ import useBasePath from '../../../hooks/useBasePath';
 import { useNavigate } from 'react-router-dom';
 
 
-const API = "http://localhost:8080/api/courses/viewcreatedCourses";
-const DELETE_API = "http://localhost:8080/api/delete";
+const API = "http://localhost:8080/api/instructor/course";
+// const DELETE_API = "http://localhost:8080/api/delete";
 
 const CreatedCourses = () => {
 
@@ -35,7 +35,7 @@ const CreatedCourses = () => {
             setLoading(true);
             setError("");
 
-            const response = await axios.post(API, 
+            const response = await axios.post(`${API}/viewcreatedCourses`, 
                 {facultyId: facultyId}, 
                 { headers: {"Content-Type": "application/json"}
             });
@@ -55,7 +55,7 @@ const CreatedCourses = () => {
 
         try {
             setDeletingId(course.id);
-            await axios.delete(`${DELETE_API}/deleteCourse/${course.id}`);
+            await axios.delete(`${API}/deleteCourse/${course.id}`);
             setCourses((prev) => prev.filter((c) => c.id !== course.id));
         }
         catch (err) {

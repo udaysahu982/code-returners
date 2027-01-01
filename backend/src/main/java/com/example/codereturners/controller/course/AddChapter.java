@@ -26,8 +26,7 @@ import com.example.codereturners.bean.SectionItemForm;
 import com.example.codereturners.service.CourseSectionService;
 import com.example.codereturners.service.SectionItemService;
 
-@RestController
-@RequestMapping("/api/instructor/chapter")
+
 @CrossOrigin(origins = "http://localhost:5173")
 public class AddChapter {
 	
@@ -37,40 +36,9 @@ public class AddChapter {
 	@Autowired
 	SectionItemService itemServ;
 
-	@PostMapping("/addChapter")
-	public ResponseEntity<?> addChapter(@RequestBody CourseSection req){
-		
-		CourseSection section = new CourseSection();
-		section.setCourseId(req.getCourseId());
-		section.setTitle(req.getTitle());
-		
-		sectionServ.addCourseSection(section);
-		
-		return ResponseEntity.ok("Chapter Added");
-	}
 	
-	 // @ModelAttribute (not @RequestBody) because the data arrives as multipart/form-data
-    @PostMapping(value = "/addSectionItem", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<?> addSection(@ModelAttribute SectionItemForm form) {
-    	
-        if (form.getTitle() == null || form.getTitle().isBlank()) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Title is required"));
-        }
-        
-        try {
-            SectionItem saved = itemServ.addSectionItem(form);
-            return ResponseEntity.ok(saved); // React uses resp.data as the new item
-        } 
-        
-        catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
-        } 
-        
-        catch (IOException e) {
-            return ResponseEntity.internalServerError()
-                    .body(Map.of("message", "Video upload failed. Please try again."));
-        }
-    }
+	
+	
     
 //    @RestController
 //    @RequestMapping("/api/chapter")
